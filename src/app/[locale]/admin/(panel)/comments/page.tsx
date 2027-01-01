@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { requireAdmin } from "@/modules/auth/session";
 import { AdminCommentList } from "@/modules/comments/ui/admin-comment-list";
 import { readPage } from "@/shared/page-number";
+import { ReadyGate } from "@/shared/ui/ready-gate";
 
 export const instant = false;
 
@@ -24,7 +25,9 @@ export default async function AdminCommentsPage({
       <h1 className="font-serif text-[40px] leading-tight font-semibold tracking-[-0.02em]">
         {t("title")}
       </h1>
-      <AdminCommentList page={page} />
+      <ReadyGate>
+        <AdminCommentList page={page} />
+      </ReadyGate>
     </>
   );
 }

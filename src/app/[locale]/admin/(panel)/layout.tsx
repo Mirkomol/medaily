@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { SignOutButton } from "@/modules/auth/ui/sign-out-button";
 import { CommentsLink } from "@/modules/comments/ui/comments-link";
 import { Link } from "@/shared/i18n/navigation";
+import { ReadyGate } from "@/shared/ui/ready-gate";
 import { ThemeToggle } from "@/shared/ui/theme-toggle";
 
 export default async function PanelLayout({
@@ -35,8 +36,10 @@ export default async function PanelLayout({
           <Link href="/admin/security" className="py-2.5">
             {t("security")}
           </Link>
-          <SignOutButton />
-          <ThemeToggle label={header("toggleTheme")} />
+          <ReadyGate>
+            <SignOutButton />
+            <ThemeToggle label={header("toggleTheme")} />
+          </ReadyGate>
         </nav>
       </header>
       <main id="content" tabIndex={-1} className="mt-12 outline-none">

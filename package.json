@@ -41,6 +41,7 @@
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "drizzle-kit": "0.31.11",
+    "esbuild": "0.28.2",
     "tailwindcss": "4.3.5",
     "tsx": "4.23.18",
     "typescript": "5.9.3",
@@ -49,6 +50,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:scripts": "node scripts/build.mjs",
     "start": "next start",
     "lint": "biome check",
     "format": "biome check --write",

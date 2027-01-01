@@ -2,7 +2,7 @@
 
 Uch tilli (özbekcha, inglizcha, ruscha) shaxsiy blog. Raspberry Pi 5'da ishlashga möljallangan.
 
-Hozir tayyor: ochiq sayt (bosh sahifa, post, mavzular, qidiruv, izohlar, RSS, sitemap, ulashish rasmi) va boshqaruv paneli (kirish, vizual muharrir, avtosaqlash, rasm yuklash, nashr qilish, izohlarni tasdiqlash, cookie'siz statistika). Docker va zaxira hali yöq. Keyingi qadamlar [docs/PLAN.md](docs/PLAN.md) faylida.
+Hozir tayyor: ochiq sayt (bosh sahifa, post, mavzular, qidiruv, izohlar, RSS, sitemap, ulashish rasmi) va boshqaruv paneli (kirish, vizual muharrir, avtosaqlash, rasm yuklash, nashr qilish, izohlarni tasdiqlash, cookie'siz statistika). Docker bilan serverga örnatiladi. Zaxira hali yöq. Keyingi qadamlar [docs/PLAN.md](docs/PLAN.md) faylida.
 
 ## Ishga tushirish
 
@@ -26,6 +26,31 @@ npm run admin:setup
 ```
 
 Keyin <http://localhost:3000/admin> sahifasidan kiring. Parol esdan chiqsa, shu buyruqni qayta ishga tushiring. "Xavfsizlik" bölimida passkey qöshib, Touch ID bilan kirish mumkin.
+
+## Serverga örnatish
+
+Docker va Docker Compose kerak. Maxfiy kalit bilan `.env` fayli bir marta yaratiladi, `SITE_URL` örniga saytning öz manzili yoziladi:
+
+```bash
+git clone https://github.com/Mirkomol/medaily.git && cd medaily
+(umask 077 && printf 'SITE_URL=https://blog.example.com\nAUTH_SECRET=%s\n' "$(openssl rand -base64 32)" > .env)
+docker compose up -d --build --wait
+docker compose exec app node scripts/admin-setup.js
+```
+
+Sayt serverning özida <http://127.0.0.1:3000> manzilida ochiladi, tashqariga port chiqmaydi. HTTPS manzilni Cloudflare Tunnel yoki Tailscale beradi, masalan faqat öz qurilmalaringiz uchun:
+
+```bash
+sudo tailscale serve --bg --https=8443 http://127.0.0.1:3000
+```
+
+Yangilash. Baza yangi versiyaga özi moslanadi:
+
+```bash
+git pull && docker compose up -d --build --wait
+```
+
+Postlar va rasmlar `medaily_data` nomli Docker volume ichida turadi. `docker compose down -v` ularni butunlay öchiradi, uni ishlatmang.
 
 ## Tekshirish
 

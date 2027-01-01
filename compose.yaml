@@ -1,0 +1,25 @@
+services:
+  app:
+    build: .
+    image: medaily
+    restart: unless-stopped
+    init: true
+    environment:
+      SITE_URL: ${SITE_URL:?.env faylida SITE_URL yöq}
+      AUTH_SECRET: ${AUTH_SECRET:?.env faylida AUTH_SECRET yöq}
+    volumes:
+      - data:/app/data
+    # Faqat shu kompyuterning özidan ochiladi. Tashqariga HTTPS manzilni
+    # Tailscale yoki Cloudflare Tunnel beradi.
+    ports:
+      - "127.0.0.1:${PORT:-3000}:3000"
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      options:
+        max-size: 10m
+        max-file: "3"
+
+volumes:
+  data:

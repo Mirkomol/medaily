@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { getAdmin } from "@/modules/auth/session";
 import { LoginForm } from "@/modules/auth/ui/login-form";
+import { ReadyGate } from "@/shared/ui/ready-gate";
 
 export const instant = false;
 
@@ -30,7 +31,9 @@ export default async function LoginPage() {
       <h1 className="mt-10 font-serif text-[40px] leading-tight font-semibold tracking-[-0.02em]">
         {t("title")}
       </h1>
-      <LoginForm />
+      <ReadyGate>
+        <LoginForm />
+      </ReadyGate>
     </main>
   );
 }

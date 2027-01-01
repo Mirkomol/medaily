@@ -1,0 +1,12 @@
+# Faqat yig'ish uchun kerakli fayllar kiradi. Maxfiy kalit va baza hech qachon.
+*
+!drizzle
+!messages
+!scripts
+!src
+!next.config.ts
+!package.json
+!package-lock.json
+!tsconfig.json
+**/.DS_Store
+**/*.test.ts
