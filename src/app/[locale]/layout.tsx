@@ -3,7 +3,6 @@ import { Literata, Onest } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import { routing } from "@/shared/i18n/routing";
-import { SiteHeader } from "@/shared/ui/site-header";
 import { themeScript } from "@/shared/ui/theme";
 import "../globals.css";
 
@@ -60,12 +59,7 @@ export default async function RootLayout({
         </a>
         {/* Brauzerga faqat error.tsx uchun kerakli matnlar yuboriladi. */}
         <NextIntlClientProvider messages={{ error: messages.error }}>
-          <div className="mx-auto max-w-[728px] px-6 pt-5 pb-18">
-            <SiteHeader />
-            <main id="content" tabIndex={-1} className="mt-14 outline-none">
-              {children}
-            </main>
-          </div>
+          {children}
         </NextIntlClientProvider>
       </body>
     </html>

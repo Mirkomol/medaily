@@ -1,12 +1,12 @@
-import { getFormatter, getLocale, getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { formatDate } from "@/shared/i18n/format-date";
 import { getLatestPosts } from "./service";
 
 export async function PostList() {
   const locale = await getLocale();
-  const [posts, t, format] = await Promise.all([
+  const [posts, t] = await Promise.all([
     getLatestPosts(locale),
     getTranslations("home"),
-    getFormatter(),
   ]);
 
   if (posts.length === 0) {
@@ -28,14 +28,16 @@ export async function PostList() {
             <h2 className="font-serif text-[26px] leading-tight font-semibold tracking-[-0.015em] text-balance">
               {post.title}
             </h2>
-            <p className="mt-2.5 font-serif text-lg text-pretty text-muted">
-              {post.excerpt}
-            </p>
+            {post.excerpt && (
+              <p className="mt-2.5 font-serif text-lg text-pretty text-muted">
+                {post.excerpt}
+              </p>
+            )}
             <time
               dateTime={post.publishedAt.toISOString()}
               className="mt-3.5 block text-[15px] text-muted"
             >
-              {format.dateTime(post.publishedAt, { dateStyle: "long" })}
+              {formatDate(post.publishedAt, locale)}
             </time>
           </article>
         </li>

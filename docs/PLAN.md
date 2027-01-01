@@ -1,6 +1,6 @@
 # medaily: arxitektura va reja
 
-Holati: tasdiqlangan (2027-01-01). Tugagan bosqichlar: 1 (maket), 2 (asos).
+Holati: tasdiqlangan (2027-01-01). Tugagan bosqichlar: 1 (maket), 2 (asos), 3 (admin).
 
 ## Intervyuda kelishilgan
 
@@ -44,8 +44,8 @@ server uchun mikroservislar ortiqcha murakkablik bölar edi.
 
 ```text
 src/
-  app/[locale]/        ochiq sahifalar
-  app/admin/           boshqaruv paneli
+  app/[locale]/(site)/ ochiq sahifalar
+  app/[locale]/admin/  boshqaruv paneli
   modules/             posts, comments, media, search, analytics, auth
     <modul>/           schema, repository, service, actions, ui
   shared/              db, i18n, ui, config
@@ -56,12 +56,11 @@ tög'ridan-tög'ri murojaat qilmaydi.
 
 ### Asosiy jadvallar
 
-2-bosqichda `posts`, `post_translations` va teglar yaratildi; qolganlari öz moduli
-bilan birga qöshiladi.
+`comments` va `daily_views` 5-bosqichda qöshiladi.
 
-- `posts`: holat (qoralama, nashr etilgan), muqova, sana. Rejalashtirilgan post: nashr sanasi kelajakda
-- `post_translations`: post, til, sarlavha, slug, qisqa matn, JSON matn
-- `post_revisions`: oldingi nusxalar
+- `posts`: muqova
+- `post_translations`: bitta tildagi ishchi nusxa: sarlavha, slug, qisqa matn, JSON matn, nashr sanasi. Har til alohida nashr etiladi; rejalashtirilgan postning sanasi kelajakda
+- `post_revisions`: har nashrda yaratiladigan özgarmas nusxa. Öquvchi shuni köradi, tahrir esa qayta nashr etilmaguncha saytga chiqmaydi
 - `slug_redirects`: slug özgarsa, eski havola ishlayveradi
 - `tags`, `post_tags`, `media`, `comments`, `daily_views`, Better Auth jadvallari
 
