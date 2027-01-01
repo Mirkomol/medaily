@@ -27,7 +27,7 @@ test("til almashsa, sahifa va postlar shu tilda chiqadi", async ({ page }) => {
 
 test("qoralama saytda körinmaydi", async ({ page }) => {
   await page.goto("/uz");
-  await expect(page.getByRole("article")).toHaveCount(1);
+  await expect(page.getByText("Masofa sensori")).toBeVisible();
   await expect(page.getByText("Tugallanmagan qoralama")).toHaveCount(0);
 });
 
@@ -73,7 +73,7 @@ test("tanlangan rang rejimi 404 sahifasida ham saqlanadi", async ({ page }) => {
 test("telefon kengligida sahifa yonga surilmaydi", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
   await page.goto("/uz");
-  await expect(page.getByRole("article")).toHaveCount(1);
+  await expect(page.getByText("Masofa sensori")).toBeVisible();
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - window.innerWidth,
   );

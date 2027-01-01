@@ -1,7 +1,15 @@
 /** Faqat ishlab chiqish va e2e testlar uchun namuna postlar. */
-import { posts, postTranslations } from "@/modules/posts/schema";
+import { emptyDocument } from "@/modules/posts/content/document";
+import {
+  createPost,
+  type Draft,
+  publish,
+  saveDraft,
+} from "@/modules/posts/repository";
+import { posts } from "@/modules/posts/schema";
 import { readEnv } from "@/shared/config/env";
 import { openDatabase } from "@/shared/db/client";
+import type { Locale } from "@/shared/i18n/locales";
 
 const paragraph = (text: string) => ({
   type: "doc",
@@ -10,48 +18,52 @@ const paragraph = (text: string) => ({
 
 const db = openDatabase(readEnv().DATABASE_PATH);
 
+function add(
+  postId: number,
+  locale: Locale,
+  draft: Partial<Draft>,
+  publishedAt?: Date,
+) {
+  const key = { postId, locale };
+  saveDraft(db, key, 0, {
+    title: "",
+    excerpt: "",
+    content: emptyDocument,
+    ...draft,
+  });
+  if (publishedAt) {
+    publish(db, key, { version: 1, publishedAt, now: new Date() });
+  }
+}
+
 if ((await db.$count(posts)) > 0) {
   console.log("Bazada postlar bor, namuna qöshilmadi.");
 } else {
-  db.transaction((tx) => {
-    const sensor = tx
-      .insert(posts)
-      .values({ status: "published", publishedAt: new Date("2026-12-12") })
-      .returning()
-      .get();
-    const draft = tx
-      .insert(posts)
-      .values({ status: "draft" })
-      .returning()
-      .get();
-
-    tx.insert(postTranslations)
-      .values([
-        {
-          postId: sensor.id,
-          locale: "uz",
-          slug: "masofa-sensori-sovuqda",
-          title: "Masofa sensori sovuqda nega adashadi",
-          excerpt: "Ultratovush sensori vaqtni ölchaydi, masofani emas.",
-          content: paragraph("Havo sovisa, tovush sekinlashadi."),
-        },
-        {
-          postId: sensor.id,
-          locale: "ru",
-          slug: "datchik-rasstoyaniya-na-holode",
-          title: "Почему датчик расстояния ошибается на холоде",
-          excerpt: "Ультразвуковой датчик измеряет время, а не расстояние.",
-          content: paragraph("Когда воздух остывает, звук замедляется."),
-        },
-        {
-          postId: draft.id,
-          locale: "uz",
-          slug: "qoralama",
-          title: "Tugallanmagan qoralama",
-          content: paragraph("Bu post saytda körinmasligi kerak."),
-        },
-      ])
-      .run();
+  const date = new Date("2026-12-12");
+  const sensor = createPost(db);
+  add(
+    sensor,
+    "uz",
+    {
+      title: "Masofa sensori sovuqda nega adashadi",
+      excerpt: "Ultratovush sensori vaqtni ölchaydi, masofani emas.",
+      content: paragraph("Havo sovisa, tovush sekinlashadi."),
+    },
+    date,
+  );
+  add(
+    sensor,
+    "ru",
+    {
+      title: "Почему датчик расстояния ошибается на холоде",
+      excerpt: "Ультразвуковой датчик измеряет время, а не расстояние.",
+      content: paragraph("Когда воздух остывает, звук замедляется."),
+    },
+    date,
+  );
+  add(createPost(db), "uz", {
+    title: "Tugallanmagan qoralama",
+    content: paragraph("Bu post saytda körinmasligi kerak."),
   });
   console.log("Namuna postlar qöshildi.");
 }
