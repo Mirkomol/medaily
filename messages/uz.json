@@ -1,0 +1,26 @@
+{
+  "site": {
+    "description": "Dasturlash, elektronika, hayot va tillar haqida shaxsiy blog.",
+    "skipToContent": "Matnga ötish"
+  },
+  "header": {
+    "language": "Til",
+    "toggleTheme": "Yorug' yoki qorong'i rejim"
+  },
+  "home": {
+    "latest": "Sönggi postlar",
+    "loading": "Postlar yuklanmoqda",
+    "emptyTitle": "Hali post yöq",
+    "emptyText": "Özbekcha birinchi post nashr etilganda shu yerda körinadi."
+  },
+  "notFound": {
+    "title": "Bunday sahifa yöq",
+    "text": "Havola eskirgan yoki notög'ri yozilgan bölishi mumkin.",
+    "home": "Bosh sahifaga qaytish"
+  },
+  "error": {
+    "title": "Sahifa ochilmadi",
+    "text": "Serverda xatolik yuz berdi. Qaytadan urinib köring.",
+    "retry": "Qayta urinish"
+  }
+}
