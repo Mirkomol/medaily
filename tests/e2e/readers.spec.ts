@@ -62,6 +62,13 @@ test("izoh faqat tasdiqlangach chiqadi, keyin öchiriladi", async ({
   await expect(page.getByRole("status")).toContainText("Izoh yuborildi");
   await expect(page.getByRole("status")).toBeFocused();
 
+  // Boshqa sahifadan qaytilganda xabar fokusni yana olib qöymaydi.
+  await page.getByRole("link", { name: "medaily" }).first().click();
+  await expect(page).toHaveURL(/\/uz$/);
+  await page.goBack();
+  await expect(page.getByRole("status")).toBeVisible();
+  await expect(page.getByRole("status")).not.toBeFocused();
+
   const comment = page.getByRole("listitem").filter({ hasText: "Rahmat" });
   await page.reload();
   await expect(page.getByLabel("Ismingiz")).toBeVisible();
@@ -90,6 +97,24 @@ test("izoh faqat tasdiqlangach chiqadi, keyin öchiriladi", async ({
   await expect(page.getByLabel("Ismingiz")).toBeVisible();
   await expect(comment).toHaveCount(0);
   await admin.context().close();
+});
+
+test("brauzer sendBeacon'ni öchirib qöygan bölsa ham, post ochiladi", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "sendBeacon", { value: undefined });
+  });
+  const errors: Error[] = [];
+  page.on("pageerror", (error) => errors.push(error));
+  await page.goto(SENSOR);
+  // Forma ishlasa, sahifa skriptlari ham ishga tushgan.
+  await page.getByLabel("Ismingiz").fill("Ali");
+  await page.getByLabel("Fikringiz").fill("matn");
+  await page.route("**/*", (route) => route.abort());
+  await page.getByRole("button", { name: "Izoh yuborish" }).click();
+  await expect(page.getByText("Izoh yuborilmadi.")).toBeVisible();
+  expect(errors).toEqual([]);
 });
 
 test("aloqa uzilsa, izoh matni yöqolmaydi", async ({ page, context }) => {

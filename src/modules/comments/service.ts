@@ -21,13 +21,11 @@ export async function getPendingCount() {
 export async function getAdminComments(page: number) {
   await io();
   const db = getDatabase();
-  const approved = repository.listRecentApproved(db, {
-    limit: PAGE_SIZE + 1,
-    offset: (page - 1) * PAGE_SIZE,
-  });
+  const approved = repository.listApprovedPage(db, { page, size: PAGE_SIZE });
   return {
-    pending: page === 1 ? repository.listPending(db) : [],
-    approved: approved.slice(0, PAGE_SIZE),
-    hasOlder: approved.length > PAGE_SIZE,
+    pending: approved.page === 1 ? repository.listPending(db) : [],
+    approved: approved.comments,
+    page: approved.page,
+    hasOlder: approved.hasOlder,
   };
 }

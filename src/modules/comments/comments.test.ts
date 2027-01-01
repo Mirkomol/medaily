@@ -11,8 +11,8 @@ import {
   countPending,
   deleteComment,
   listApproved,
+  listApprovedPage,
   listPending,
-  listRecentApproved,
   MAX_PENDING,
 } from "./repository";
 
@@ -78,10 +78,25 @@ describe("izohlar", () => {
     approveComment(db, 1, at(3));
     expect(names(listApproved(db, 1))).toEqual(["Ali", "Vali"]);
     expect(listApproved(db, 2)).toEqual([]);
-    expect(names(listRecentApproved(db, { limit: 1, offset: 0 }))).toEqual([
-      "Vali",
-    ]);
     expect(countPending(db)).toBe(0);
+  });
+
+  it("sönggi sahifadagi oxirgi izoh öchirilsa, oldingi sahifa qaytadi", () => {
+    const open = (page: number) => {
+      const shown = listApprovedPage(db, { page, size: 2 });
+      return [names(shown.comments), shown.page, shown.hasOlder];
+    };
+    expect(open(5)).toEqual([[], 1, false]);
+
+    for (const [index, name] of ["Ali", "Vali", "Guli"].entries()) {
+      add(name, index);
+      approveComment(db, index + 1, at(5));
+    }
+    expect(open(1)).toEqual([["Guli", "Vali"], 1, true]);
+    expect(open(2)).toEqual([["Ali"], 2, false]);
+
+    deleteComment(db, 1);
+    expect(open(2)).toEqual([["Guli", "Vali"], 1, false]);
   });
 
   it("öchiriladi, post öchsa ham qolmaydi", () => {

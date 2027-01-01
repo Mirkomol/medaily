@@ -1,4 +1,3 @@
-import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { PostTitleLink } from "@/modules/posts/post-title-link";
 import { getPostTitles } from "@/modules/posts/service";
@@ -8,12 +7,11 @@ import type { Comment } from "../repository";
 import { getAdminComments } from "../service";
 import { CommentActions } from "./comment-actions";
 
-export async function AdminCommentList({ page }: { page: number }) {
-  const [{ pending, approved, hasOlder }, t] = await Promise.all([
-    getAdminComments(page),
+export async function AdminCommentList(props: { page: number }) {
+  const [{ pending, approved, page, hasOlder }, t] = await Promise.all([
+    getAdminComments(props.page),
     getTranslations("admin.comments"),
   ]);
-  if (page > 1 && approved.length === 0) notFound();
   const posts = await getPostTitles([
     ...new Set([...pending, ...approved].map((item) => item.translationId)),
   ]);

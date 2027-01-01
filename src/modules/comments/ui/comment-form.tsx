@@ -1,6 +1,6 @@
 "use client";
 
-import { type FormEvent, useState, useTransition } from "react";
+import { type FormEvent, useRef, useState, useTransition } from "react";
 import { type AddCommentResult, addCommentAction } from "../actions";
 import { MAX_NAME_LENGTH, MAX_TEXT_LENGTH } from "../limits";
 
@@ -20,6 +20,7 @@ export function CommentForm({
 }) {
   const [status, setStatus] = useState<Failure | "sent" | null>(null);
   const [isPending, startTransition] = useTransition();
+  const isJustSent = useRef(false);
 
   // `action={...}` emas: aloqa uzilsa, yozilgan matn formada qolishi kerak.
   function submit(event: FormEvent<HTMLFormElement>) {
@@ -33,6 +34,7 @@ export function CommentForm({
         text: String(data.get("text")),
         website: String(data.get("website")),
       }).catch(() => ({ ok: false, error: "failed" }) as const);
+      isJustSent.current = result.ok;
       setStatus(result.ok ? "sent" : result.error);
     });
   }
@@ -43,7 +45,13 @@ export function CommentForm({
         role="status"
         tabIndex={-1}
         // Bosilgan tugma yöqoldi: fokus xabarga ötadi, u ovoz chiqarib öqiladi.
-        ref={(element) => element?.focus()}
+        // Faqat bir marta: Next.js saqlab qöygan sahifaga qaytilganda ham `ref`
+        // chaqiriladi, sahifa esa sakrab ketmasligi kerak.
+        ref={(element) => {
+          if (!element || !isJustSent.current) return;
+          isJustSent.current = false;
+          element.focus();
+        }}
         className="mt-10 rounded-md bg-tint p-5"
       >
         {labels.sent}

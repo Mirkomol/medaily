@@ -59,19 +59,31 @@ export function listPending(db: Database): Comment[] {
     .all();
 }
 
-/** Barcha postlardagi tasdiqlangan izohlar, yangisi birinchi. */
-export function listRecentApproved(
+/**
+ * Barcha postlardagi tasdiqlangan izohlar, yangisi birinchi. Sahifadagi sönggi
+ * izoh öchirilsa, undan oldingi sahifa qaytadi: `page` shuni bildiradi.
+ */
+export function listApprovedPage(
   db: Database,
-  { limit, offset }: { limit: number; offset: number },
-): Comment[] {
-  return db
-    .select()
-    .from(comments)
-    .where(isNotNull(comments.approvedAt))
-    .orderBy(desc(comments.createdAt), desc(comments.id))
-    .limit(limit)
-    .offset(offset)
-    .all();
+  { page, size }: { page: number; size: number },
+) {
+  const isApproved = isNotNull(comments.approvedAt);
+  const total =
+    db.select({ count: count() }).from(comments).where(isApproved).get()
+      ?.count ?? 0;
+  const shown = Math.min(page, Math.max(1, Math.ceil(total / size)));
+  return {
+    comments: db
+      .select()
+      .from(comments)
+      .where(isApproved)
+      .orderBy(desc(comments.createdAt), desc(comments.id))
+      .limit(size)
+      .offset((shown - 1) * size)
+      .all(),
+    page: shown,
+    hasOlder: total > shown * size,
+  };
 }
 
 export function approveComment(db: Database, id: number, now: Date) {
