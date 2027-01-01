@@ -17,6 +17,9 @@ export function openDatabase(path: string) {
 }
 
 export type Database = ReturnType<typeof openDatabase>;
+type Transaction = Parameters<Parameters<Database["transaction"]>[0]>[0];
+/** Alohida ham, tranzaksiya ichida ham ishlaydigan funksiyalar uchun. */
+export type Connection = Database | Transaction;
 
 // Dev rejimida modul qayta yuklanganda yangi ulanish ochilib ketmasligi uchun
 // yagona ulanish globalThis'da saqlanadi.

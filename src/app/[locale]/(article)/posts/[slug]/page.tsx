@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getLocale } from "next-intl/server";
+import { ViewBeacon } from "@/modules/analytics/ui/view-beacon";
+import { CommentSection } from "@/modules/comments/ui/comment-section";
 import { PostArticle } from "@/modules/posts/post-article";
 import { getPost } from "@/modules/posts/service";
 import { pageMetadata } from "@/shared/seo";
@@ -43,5 +45,11 @@ export default async function PostPage({ params }: Props) {
   const post = await loadPost(params);
   // Odatda notanish manzilni `proxy` 404 bilan qaytaradi; bu zaxira tekshiruv.
   if (!post) notFound();
-  return <PostArticle post={post} />;
+  return (
+    <>
+      <PostArticle post={post} />
+      <CommentSection translationId={post.translationId} />
+      <ViewBeacon translationId={post.translationId} />
+    </>
+  );
 }

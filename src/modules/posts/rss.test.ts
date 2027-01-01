@@ -9,6 +9,7 @@ it("maxsus belgilar lentani buzmaydi", () => {
     feedUrl: "https://example.com/uz/rss.xml",
     posts: [
       {
+        translationId: 1,
         id: 7,
         slug: "a",
         title: "a < b & \u0001 </title>",

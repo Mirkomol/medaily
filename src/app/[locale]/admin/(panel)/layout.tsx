@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { SignOutButton } from "@/modules/auth/ui/sign-out-button";
+import { CommentsLink } from "@/modules/comments/ui/comments-link";
 import { Link } from "@/shared/i18n/navigation";
 import { ThemeToggle } from "@/shared/ui/theme-toggle";
 
@@ -26,6 +27,10 @@ export default async function PanelLayout({
         >
           <Link href="/admin" className="py-2.5">
             {t("posts")}
+          </Link>
+          <CommentsLink />
+          <Link href="/admin/stats" className="py-2.5">
+            {t("stats")}
           </Link>
           <Link href="/admin/security" className="py-2.5">
             {t("security")}

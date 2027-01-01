@@ -5,6 +5,7 @@
   },
   "header": {
     "language": "Language",
+    "search": "Search",
     "toggleTheme": "Light or dark mode"
   },
   "home": {
@@ -26,6 +27,29 @@
     "copy": "Copy",
     "copied": "Copied"
   },
+  "search": {
+    "title": "Search",
+    "label": "Search the posts",
+    "submit": "Search",
+    "found": "{count, plural, =0 {Nothing found} one {# post found} other {# posts found}}",
+    "advice": "Try a shorter word or a different one.",
+    "newer": "Previous results",
+    "older": "Next results"
+  },
+  "comments": {
+    "title": "Comments",
+    "empty": "No comments yet.",
+    "name": "Your name",
+    "text": "Your comment",
+    "submit": "Send comment",
+    "sending": "Sending",
+    "note": "It appears once the author approves it.",
+    "sent": "Comment sent. It will appear here once the author approves it.",
+    "invalid": "Enter your name and a comment.",
+    "tooMany": "Too many comments right now. Try again a little later.",
+    "closed": "This post was taken down, so comments are closed.",
+    "failed": "The comment was not sent. Check your connection and try again."
+  },
   "notFound": {
     "title": "This page does not exist",
     "text": "The link may be out of date or mistyped.",
@@ -39,6 +63,8 @@
   "admin": {
     "nav": {
       "posts": "Posts",
+      "comments": "{count, plural, =0 {Comments} other {Comments (#)}}",
+      "stats": "Statistics",
       "security": "Security",
       "signOut": "Sign out",
       "label": "Admin"
@@ -86,6 +112,29 @@
       "changed": "unpublished changes",
       "updated": "Edited: {date}",
       "createFailed": "The post was not created. Try again."
+    },
+    "comments": {
+      "title": "Comments",
+      "pending": "Waiting for approval",
+      "noPending": "No new comments.",
+      "approved": "Shown on the site",
+      "approve": "Approve",
+      "remove": "Delete",
+      "removeConfirm": "Delete this comment for good? This cannot be undone.",
+      "failed": "That did not work. Reload the page and try again."
+    },
+    "stats": {
+      "title": "Statistics",
+      "empty": "Nobody has read a post yet.",
+      "total": "{count, plural, one {# read} other {# reads}} in the last {days} days",
+      "chart": "Reads per day. Highest: {max} on {date}",
+      "byDay": "Table by day",
+      "day": "Day",
+      "reads": "Reads",
+      "post": "Post",
+      "recent": "{days} days",
+      "allTime": "All time",
+      "note": "One person opening the same post several times in a day counts as one read. Reads in a browser where you are signed in are not counted. No cookies are used and IP addresses are not stored."
     },
     "editor": {
       "back": "Posts",

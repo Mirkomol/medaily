@@ -3,6 +3,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { mediaSrcSmall } from "@/modules/media/url";
 import { formatDate } from "@/shared/i18n/format-date";
 import { Link } from "@/shared/i18n/navigation";
+import { Pages } from "@/shared/ui/pages";
 import { activityDay } from "./activity";
 import { ActivityStrip } from "./activity-strip";
 import type { PostSummary, Tag } from "./published-repository";
@@ -99,7 +100,7 @@ async function Topics({ tags, active }: { tags: Tag[]; active?: string }) {
   );
 }
 
-async function PostItem({
+export async function PostItem({
   post,
   isLead,
 }: {
@@ -157,36 +158,5 @@ async function PostItem({
         )}
       </article>
     </li>
-  );
-}
-
-async function Pages({
-  path,
-  page,
-  hasOlder,
-}: {
-  path: string;
-  page: number;
-  hasOlder: boolean;
-}) {
-  if (page === 1 && !hasOlder) return null;
-  const t = await getTranslations("home");
-  const link = (to: number) =>
-    to === 1 ? path : { pathname: path, query: { page: to } };
-  const style = "py-2.5 font-semibold text-accent underline underline-offset-4";
-
-  return (
-    <nav aria-label={t("pages")} className="mt-6 flex justify-between gap-6">
-      {page > 1 && (
-        <Link href={link(page - 1)} className={style}>
-          {t("newer")}
-        </Link>
-      )}
-      {hasOlder && (
-        <Link href={link(page + 1)} className={`ml-auto ${style}`}>
-          {t("older")}
-        </Link>
-      )}
-    </nav>
   );
 }
