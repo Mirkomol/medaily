@@ -2,6 +2,8 @@ import { getTranslations } from "next-intl/server";
 import { requireAdmin } from "@/modules/auth/session";
 import { Passkeys } from "@/modules/auth/ui/passkeys";
 
+export const instant = false;
+
 export async function generateMetadata() {
   const t = await getTranslations("admin.security");
   return { title: t("title") };

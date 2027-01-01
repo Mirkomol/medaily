@@ -5,6 +5,8 @@ import { PostBody } from "@/modules/posts/content/post-body";
 import { getEditorPost } from "@/modules/posts/service";
 import { Link } from "@/shared/i18n/navigation";
 
+export const instant = false;
+
 export async function generateMetadata() {
   const t = await getTranslations("admin.editor");
   return { title: t("preview") };

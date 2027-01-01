@@ -1,4 +1,4 @@
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import sharp from "sharp";
@@ -62,7 +62,7 @@ export async function writeFiles(
   await mkdir(folder, { recursive: true });
   for (const { name, data } of files) {
     // Yarim yozilgan fayl öquvchiga körinmasligi uchun avval vaqtinchalik nom.
-    const temporary = join(folder, `.${name}.${process.pid}.tmp`);
+    const temporary = join(folder, `.${name}.${randomUUID()}.tmp`);
     await writeFile(temporary, data);
     await rename(temporary, join(folder, name));
   }
