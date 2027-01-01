@@ -1,0 +1,26 @@
+{
+  "site": {
+    "description": "A personal blog about programming, electronics, life and languages.",
+    "skipToContent": "Skip to content"
+  },
+  "header": {
+    "language": "Language",
+    "toggleTheme": "Light or dark mode"
+  },
+  "home": {
+    "latest": "Latest posts",
+    "loading": "Loading posts",
+    "emptyTitle": "No posts yet",
+    "emptyText": "The first post in English will appear here once it is published."
+  },
+  "notFound": {
+    "title": "This page does not exist",
+    "text": "The link may be out of date or mistyped.",
+    "home": "Go to the home page"
+  },
+  "error": {
+    "title": "The page did not load",
+    "text": "Something went wrong on the server. Try again.",
+    "retry": "Try again"
+  }
+}
