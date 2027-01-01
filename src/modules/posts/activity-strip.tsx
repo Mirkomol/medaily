@@ -3,6 +3,9 @@
 import { type ReactNode, type SyntheticEvent, useState } from "react";
 import { ACTIVITY_DAYS, type Activity } from "./activity";
 
+/** Telefonda shu kundan keyingi oy nomi "Bugun" yozuviga tegib ketadi. */
+const LAST_PHONE_LABEL = ACTIVITY_DAYS - 36;
+
 const dayOf = (event: SyntheticEvent) => {
   const post =
     event.target instanceof Element && event.target.closest("[data-day]");
@@ -57,7 +60,7 @@ export function ActivityStrip({
           {activity.months.map(({ day, name }) => (
             <span
               key={day}
-              className="absolute"
+              className={`absolute ${day >= LAST_PHONE_LABEL ? "max-[560px]:hidden" : ""}`}
               style={{ left: `${(day / ACTIVITY_DAYS) * 100}%` }}
             >
               {name}

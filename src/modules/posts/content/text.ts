@@ -30,3 +30,10 @@ export function summarize(content: JSONContent): string {
   const end = cut.lastIndexOf(" ");
   return `${cut.slice(0, end > 0 ? end : SUMMARY_LENGTH)}…`;
 }
+
+const EMOJI =
+  /(?![©®™])\p{Extended_Pictographic}|\p{Regional_Indicator}|\p{Emoji_Modifier}|[\u200d\ufe0f\u20e3]/gu;
+
+/** Ulashish rasmi uchun: chizuvchi har emojini tashqi saytdan yuklaydi. */
+export const withoutEmoji = (text: string) =>
+  words(text.replace(EMOJI, "")).join(" ");

@@ -5,6 +5,7 @@ import { cacheLife } from "next/cache";
 import { ImageResponse } from "next/og";
 import { readCoverJpeg } from "@/modules/media/service";
 import { SHARE_SIZE } from "@/shared/seo";
+import { withoutEmoji } from "./content/text";
 
 const COVER_WIDTH = 400;
 const MAX_TITLE = 140;
@@ -58,10 +59,9 @@ export async function drawShareImage(card: Card): Promise<Uint8Array> {
         })
       : null,
   ]);
+  const text = withoutEmoji(card.title);
   const title =
-    card.title.length > MAX_TITLE
-      ? `${card.title.slice(0, MAX_TITLE).trimEnd()}…`
-      : card.title;
+    text.length > MAX_TITLE ? `${text.slice(0, MAX_TITLE).trimEnd()}…` : text;
 
   const response = new ImageResponse(
     <div

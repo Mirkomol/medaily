@@ -1,6 +1,6 @@
 import type { JSONContent } from "@tiptap/core";
 import { expect, it } from "vitest";
-import { plainText, readingMinutes, summarize } from "./text";
+import { plainText, readingMinutes, summarize, withoutEmoji } from "./text";
 
 const text = (value: string): JSONContent => ({ type: "text", text: value });
 const block = (type: string, ...content: JSONContent[]) => ({ type, content });
@@ -37,4 +37,10 @@ it("qisqa matn sarlavha va kodni olmaydi, sözni yarmidan kesmaydi", () => {
   expect(
     summarize(doc(block("paragraph", text("a".repeat(500))))),
   ).toHaveLength(181);
+});
+
+it("emoji butunlay ketadi, oddiy belgilar qoladi", () => {
+  expect(withoutEmoji("Raketa 🚀 uchdi")).toBe("Raketa uchdi");
+  expect(withoutEmoji("👩🏽‍💻 🇺🇿 kod ❤️")).toBe("kod");
+  expect(withoutEmoji("1️⃣ qadam: © 2027, #5")).toBe("1 qadam: © 2027, #5");
 });

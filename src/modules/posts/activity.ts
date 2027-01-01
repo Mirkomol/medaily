@@ -3,7 +3,7 @@ import type { Locale } from "@/shared/i18n/locales";
 
 export const ACTIVITY_DAYS = 90;
 /** Yonma-yon ikki yozuv telefonda ustma-ust tushmasligi uchun oraliq. */
-const LABEL_GAP = 18;
+const LABEL_GAP = 22;
 
 const DAY = 24 * 60 * 60 * 1000;
 /** Toshkent vaqti: UTC+5, yozgi vaqt yöq. */
