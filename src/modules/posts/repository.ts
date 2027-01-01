@@ -1,5 +1,5 @@
 import type { JSONContent } from "@tiptap/core";
-import { and, desc, eq, lte, ne, sql } from "drizzle-orm";
+import { and, eq, ne, sql } from "drizzle-orm";
 import type { Database } from "@/shared/db/client";
 import type { Locale } from "@/shared/i18n/locales";
 import { isEmptyDocument } from "./content/document";
@@ -16,54 +16,6 @@ import { slugify } from "./slug";
 
 type Transaction = Parameters<Parameters<Database["transaction"]>[0]>[0];
 type Connection = Database | Transaction;
-
-// --- Ochiq sayt ---
-
-export type PostSummary = {
-  id: number;
-  slug: string;
-  title: string;
-  excerpt: string;
-  publishedAt: Date;
-};
-
-type ListOptions = { locale: Locale; now: Date; limit: number };
-
-/** Shu tilda nashr etilgan va vaqti kelgan postlar, yangisi birinchi. */
-export function listPublished(
-  db: Database,
-  { locale, now, limit }: ListOptions,
-): PostSummary[] {
-  const rows = db
-    .select({
-      id: postTranslations.postId,
-      slug: postTranslations.slug,
-      title: postRevisions.title,
-      excerpt: postRevisions.excerpt,
-      publishedAt: postTranslations.publishedAt,
-    })
-    .from(postTranslations)
-    .innerJoin(
-      postRevisions,
-      eq(postRevisions.id, postTranslations.publishedRevisionId),
-    )
-    .where(
-      and(
-        eq(postTranslations.locale, locale),
-        lte(postTranslations.publishedAt, now),
-      ),
-    )
-    .orderBy(desc(postTranslations.publishedAt), desc(postTranslations.id))
-    .limit(limit)
-    .all();
-
-  // Bazadagi CHECK ikkalasi ham borligini kafolatlaydi, bu tekshiruv tur uchun.
-  return rows.flatMap(({ slug, publishedAt, ...row }) =>
-    slug && publishedAt ? [{ ...row, slug, publishedAt }] : [],
-  );
-}
-
-// --- Boshqaruv ---
 
 const isChanged = sql<number>`coalesce(
   ${postTranslations.title} <> ${postRevisions.title}

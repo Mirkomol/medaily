@@ -3,13 +3,13 @@ import { type Database, openDatabase } from "@/shared/db/client";
 import { runMigrations } from "@/shared/db/migrate";
 import type { Locale } from "@/shared/i18n/locales";
 import { emptyDocument } from "./content/document";
+import { listPublished } from "./published-repository";
 import {
   changeSlug,
   createPost,
   deletePost,
   getForEditor,
   listForAdmin,
-  listPublished,
   listTags,
   publish,
   saveDraft,
@@ -53,29 +53,6 @@ const current = (postId: number) => getForEditor(db, postId)?.translations[0];
 beforeEach(() => {
   db = openDatabase(":memory:");
   runMigrations(db);
-});
-
-describe("listPublished", () => {
-  it("yangi postni birinchi qaytaradi va limitga amal qiladi", () => {
-    addPublished("Eski", new Date("2026-12-01"));
-    addPublished("Yangi", new Date("2026-12-31"));
-    expect(titles()).toEqual(["Yangi", "Eski"]);
-    expect(titles("uz", now, 1)).toEqual(["Yangi"]);
-  });
-
-  it("qoralamani yashiradi, rejalashtirilgan post vaqti kelganda chiqadi", () => {
-    saveDraft(db, uz(createPost(db)), 0, draft("Qoralama"));
-    addPublished("Ertaga", new Date("2027-01-02T12:00:00Z"));
-    expect(titles()).toEqual([]);
-    expect(titles("uz", new Date("2027-01-02T12:00:00Z"))).toEqual(["Ertaga"]);
-  });
-
-  it("faqat söralgan tilda nashr etilgan postni qaytaradi", () => {
-    addPublished("Ikki tilda", now, ["uz", "ru"]);
-    addPublished("Faqat uz", now);
-    expect(titles("ru")).toEqual(["Ikki tilda"]);
-    expect(titles("en")).toEqual([]);
-  });
 });
 
 describe("saveDraft", () => {

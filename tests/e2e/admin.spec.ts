@@ -284,6 +284,44 @@ test.describe("admin", () => {
     await expect(page.getByText("Sozlamalar sinovi")).toHaveCount(0);
   });
 
+  test("nashr etilgan post muqovasi bilan saytda ochiladi", async ({
+    page,
+  }) => {
+    await newPost(page, "Muqovali sinov posti", "Qisqa matn.");
+    await page.getByLabel("Rasm tanlash").setInputFiles({
+      name: "muqova.png",
+      mimeType: "image/png",
+      buffer: await png(),
+    });
+    await expect(page.getByRole("img", { name: "Muqova rasmi" })).toBeVisible();
+    await publish(page);
+
+    const opened = page.waitForEvent("popup");
+    await page.getByRole("link", { name: "Saytda ochish" }).click();
+    const site = await opened;
+    await expect(site).toHaveURL(/\/uz\/posts\/muqovali-sinov-posti$/);
+    await expect(
+      site.getByRole("heading", { level: 1, name: "Muqovali sinov posti" }),
+    ).toBeVisible();
+
+    await site.goto("/uz");
+    const cover = site
+      .getByRole("article")
+      .filter({ hasText: "Muqovali sinov posti" })
+      .locator("img");
+    await expect(cover).toHaveJSProperty("naturalWidth", 800);
+
+    // Muqova ulashish rasmining öng chetini töldiradi.
+    const share = await page.request.get(
+      "/uz/posts/muqovali-sinov-posti/share.png",
+    );
+    const { data } = await sharp(await share.body())
+      .extract({ left: 1100, top: 300, width: 1, height: 1 })
+      .raw()
+      .toBuffer({ resolveWithObject: true });
+    expect(data[2]).toBeGreaterThan(data[0] + 100);
+  });
+
   test("passkey qöshib, parolsiz kiradi", async ({ page }) => {
     const client = await page.context().newCDPSession(page);
     await client.send("WebAuthn.enable");

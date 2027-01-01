@@ -1,13 +1,16 @@
 import { z } from "zod";
 
+/** Saytning tashqi manzili: havolalar, RSS va passkey shu domendan yasaladi. */
+const SITE_URL = z.url().default("http://localhost:3000");
+
 const schema = z.object({
+  SITE_URL,
   DATABASE_PATH: z.string().min(1).default("./data/medaily.db"),
   MEDIA_PATH: z.string().min(1).default("./data/media"),
 });
 
 const authSchema = z.object({
-  /** Sayt manzili: passkey faqat shu domenda ishlaydi. */
-  SITE_URL: z.url().default("http://localhost:3000"),
+  SITE_URL,
   AUTH_SECRET: z
     .string({
       error: "AUTH_SECRET yöq. `npm run admin:setup` ni ishga tushiring.",

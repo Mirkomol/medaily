@@ -2,7 +2,7 @@
 
 Uch tilli (özbekcha, inglizcha, ruscha) shaxsiy blog. Raspberry Pi 5'da ishlashga möljallangan.
 
-Hozir tayyor: loyiha asosi va boshqaruv paneli (kirish, vizual muharrir, avtosaqlash, rasm yuklash, nashr qilish). Keyingi qadamlar [docs/PLAN.md](docs/PLAN.md) faylida.
+Hozir tayyor: ochiq sayt (bosh sahifa, post, mavzular, RSS, sitemap, ulashish rasmi) va boshqaruv paneli (kirish, vizual muharrir, avtosaqlash, rasm yuklash, nashr qilish). Qidiruv, izohlar va statistika hali yöq. Keyingi qadamlar [docs/PLAN.md](docs/PLAN.md) faylida.
 
 ## Ishga tushirish
 
@@ -38,7 +38,7 @@ npm run build && npm run test:e2e   # Google Chrome kerak
 
 ## Texnologiyalar
 
-Next.js 16, React 19, TypeScript, Tailwind CSS 4, SQLite + Drizzle ORM, next-intl, Tiptap, Better Auth, sharp, Vitest, Playwright, Biome.
+Next.js 16, React 19, TypeScript, Tailwind CSS 4, SQLite + Drizzle ORM, next-intl, Tiptap, Better Auth, sharp, Literata va Onest shriftlari (OFL), Vitest, Playwright, Biome.
 
 ## Litsenziya
 

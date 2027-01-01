@@ -5,6 +5,7 @@ Arxitektura va bosqichlar: `docs/PLAN.md`.
 - Oqim: öqish sahifa -> service -> repository -> baza; yozish server action -> repository -> baza. Modul boshqa modulning jadvaliga murojaat qilmaydi.
 - `better-sqlite3` sinxron: service'da sörovdan oldin `await io()` chaqiriladi, aks holda natija build paytida sahifaga yozilib qoladi.
 - Har bir server action va route handler ruxsatni (`getAdmin`) va kelgan ma'lumotni özi tekshiradi.
+- Ochiq sahifaning 404 va 308 statusi `src/proxy.ts` ichida aniqlanadi: sahifadagi `notFound()` 200 qaytaradi.
 - Sana `formatDate` bilan yoziladi: Chrome özbekcha oy nomlarini bilmaydi.
 - Migratsiya `npm run db:migrate` bilan ishga tushiriladi: u jadval qayta yaratilganda bog'langan qatorlarni saqlab qoladi.
 - Özbekcha matnda `o'` örniga `ö` yoziladi. UI matni faqat `messages/*.json` ichida, uchala tilda.
