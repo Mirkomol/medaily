@@ -19,6 +19,7 @@ describe("parseDocument", () => {
       emptyDocument,
       link("https://example.com"),
       link("/uz/post"),
+      link("wiki/maqola"),
       image({ src }),
     ]) {
       expect(parseDocument(value)).not.toBeNull();
@@ -29,7 +30,8 @@ describe("parseDocument", () => {
     ["notanish blok", doc({ type: "script" })],
     ["notög'ri tuzilma", doc({ type: "text", text: "a" })],
     ["javascript havola", link("javascript:alert(1)")],
-    ["protokolsiz begona havola", link("//example.com")],
+    ["yashirilgan javascript", link("java\nscript:alert(1)")],
+    ["notanish protokol", link("ftp://example.com")],
     ["begona rasm", image({ src: "https://example.com/a.png" })],
     ["hujjat emas", "matn"],
     ["null", null],

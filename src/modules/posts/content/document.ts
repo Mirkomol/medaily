@@ -2,9 +2,9 @@ import { getSchema, type JSONContent } from "@tiptap/core";
 import { Node } from "@tiptap/pm/model";
 import { mediaKeyOf } from "@/modules/media/url";
 import { postExtensions } from "./extensions";
+import { isSafeLink } from "./link";
 
 const schema = getSchema(postExtensions);
-const SAFE_LINK = /^(?:https?:\/\/|mailto:|tel:|\/(?!\/)|#)/i;
 
 export const emptyDocument: JSONContent = {
   type: "doc",
@@ -25,7 +25,7 @@ export function parseDocument(value: unknown): JSONContent | null {
         safe = false;
       }
       for (const mark of node.marks) {
-        if (mark.type.name === "link" && !SAFE_LINK.test(mark.attrs.href)) {
+        if (mark.type.name === "link" && !isSafeLink(mark.attrs.href)) {
           safe = false;
         }
       }

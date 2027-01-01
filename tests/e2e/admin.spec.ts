@@ -198,6 +198,57 @@ test.describe("admin", () => {
       .poll(() => shown.evaluate((img: HTMLImageElement) => img.naturalWidth))
       .toBeGreaterThan(0);
     await expect(main(page).locator("th")).toHaveCount(4);
+
+    // Telefonda keng jadval özi suriladi, sahifa emas.
+    await page.setViewportSize({ width: 360, height: 740 });
+    const overflow = (element: Element) =>
+      element.scrollWidth - element.clientWidth;
+    const wrapper = main(page).locator(".tableWrapper");
+    expect(await wrapper.evaluate(overflow)).toBeGreaterThan(0);
+    expect(await page.locator("html").evaluate(overflow)).toBe(0);
+  });
+
+  test("qöyilgan rasm yuklanadi, notanish havola saqlashni töxtatmaydi", async ({
+    page,
+  }) => {
+    await newPost(page, "Qöyish sinovi", "Matn.");
+    const paste = (html: string, text: string | null, image?: string) =>
+      body(page).evaluate(
+        (element, { html, text, image }) => {
+          const data = new DataTransfer();
+          data.setData("text/html", html);
+          if (text) data.setData("text/plain", text);
+          if (image) {
+            const bytes = Uint8Array.from(atob(image), (c) => c.charCodeAt(0));
+            data.items.add(new File([bytes], "a.png", { type: "image/png" }));
+          }
+          element.dispatchEvent(
+            new ClipboardEvent("paste", {
+              clipboardData: data,
+              bubbles: true,
+              cancelable: true,
+            }),
+          );
+        },
+        { html, text, image },
+      );
+
+    await paste(
+      '<p><a href="ftp://a.uz/x">ftp</a> <a href="wiki/a">nisbiy</a> <a href="https://a.uz">oddiy</a></p>',
+      "ftp nisbiy oddiy",
+    );
+    await expect(body(page).getByText("oddiy")).toBeVisible();
+    await expect(body(page).locator('a[href^="ftp"]')).toHaveCount(0);
+    await expect(status(page)).toHaveText("Saqlandi");
+
+    // Brauzerdagi "Rasmdan nusxa olish": HTML va fayl bor, oddiy matn yöq.
+    await paste(
+      '<img src="https://example.com/a.png">',
+      null,
+      (await png()).toString("base64"),
+    );
+    await expect(body(page).locator('img[src^="/media/"]')).toBeVisible();
+    await expect(status(page)).toHaveText("Saqlandi");
   });
 
   test("tarjima, havola, mavzu, muqova va nashr vaqti", async ({ page }) => {

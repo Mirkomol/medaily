@@ -79,8 +79,8 @@ export function TextEditor({
         lang: language,
       },
       handlePaste: (_view, event) => {
-        // Word va brauzerdan nusxa olinganda matn ham, rasm ham keladi.
-        if (event.clipboardData?.types.includes("text/html")) return false;
+        // Word matn bilan birga uning rasmini ham beradi: unda matn kerak.
+        if (event.clipboardData?.types.includes("text/plain")) return false;
         const files = imagesIn(event.clipboardData);
         if (!editor || files.length === 0) return false;
         void insertImages(editor, files);

@@ -138,8 +138,7 @@
   }
 
   /* Keng jadval telefonda sahifani emas, özini suradi. */
-  .prose .tableWrapper,
-  .prose > div:has(> table) {
+  .prose .tableWrapper {
     overflow-x: auto;
   }
 

@@ -5,6 +5,8 @@ import sharp from "sharp";
 import { isMediaFile, MEDIA_SIZES } from "./url";
 
 const MAX_PIXELS = 50_000_000;
+/** WebP bundan baland rasmni saqlay olmaydi (masalan, uzun skrinshot). */
+const MAX_HEIGHT = 16_383;
 const ALLOWED = new Set(["jpeg", "png", "webp", "gif", "heif"]);
 
 export class UnsupportedImageError extends Error {}
@@ -35,7 +37,12 @@ export async function processImage(input: Buffer): Promise<ProcessedImage> {
       // Burilish belgisi faqat oddiy suratlarda uchraydi.
       if (pages === 1) image.autoOrient();
       const { data, info } = await image
-        .resize({ width, withoutEnlargement: true })
+        .resize({
+          width,
+          height: MAX_HEIGHT,
+          fit: "inside",
+          withoutEnlargement: true,
+        })
         .webp({ quality: 80 })
         .toBuffer({ resolveWithObject: true });
       files.push({ name: `${key}-${width}.webp`, data });

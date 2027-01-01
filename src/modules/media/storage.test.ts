@@ -41,6 +41,30 @@ describe("processImage", () => {
     expect([small.width, small.height]).toEqual([300, 200]);
   });
 
+  it("juda uzun skrinshotni WebP chegarasigacha kichraytiradi", async () => {
+    const long = await processImage(await photo(1170, 18000).png().toBuffer());
+    expect([long.width, long.height]).toEqual([1065, 16383]);
+  });
+
+  it("harakatli GIF kadrlari saqlanadi", async () => {
+    const frame = (color: string) =>
+      sharp({
+        create: { width: 400, height: 9000, channels: 3, background: color },
+      })
+        .png()
+        .toBuffer();
+    const gif = await sharp([await frame("red"), await frame("blue")], {
+      join: { animated: true },
+    })
+      .gif()
+      .toBuffer();
+
+    const image = await processImage(gif);
+
+    expect([image.width, image.height]).toEqual([400, 9000]);
+    expect((await sharp(image.files[0].data).metadata()).pages).toBe(2);
+  });
+
   it("rasm bölmagan fayl va SVG'ni rad etadi", async () => {
     const svg =
       '<svg xmlns="http://www.w3.org/2000/svg"><script>1</script></svg>';

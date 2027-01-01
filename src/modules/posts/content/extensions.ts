@@ -3,6 +3,7 @@ import { Image } from "@tiptap/extension-image";
 import { TableKit } from "@tiptap/extension-table";
 import { StarterKit } from "@tiptap/starter-kit";
 import { mediaKeyOf } from "@/modules/media/url";
+import { isSafeLink } from "./link";
 
 /** Faqat shu saytga yuklangan rasm: begona havola öchib qolishi mumkin. */
 const PostImage = Image.extend({
@@ -25,9 +26,10 @@ export const postExtensions: Extensions = [
     link: {
       openOnClick: false,
       defaultProtocol: "https",
+      isAllowedUri: isSafeLink,
       HTMLAttributes: { rel: "noopener noreferrer", target: null },
     },
   }),
   PostImage,
-  TableKit.configure({ table: { resizable: false } }),
+  TableKit.configure({ table: { resizable: false, renderWrapper: true } }),
 ];
