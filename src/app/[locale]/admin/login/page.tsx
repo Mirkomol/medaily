@@ -3,6 +3,8 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { getAdmin } from "@/modules/auth/session";
 import { LoginForm } from "@/modules/auth/ui/login-form";
 
+export const instant = false;
+
 export async function generateMetadata() {
   const t = await getTranslations("admin.login");
   return { title: t("title") };

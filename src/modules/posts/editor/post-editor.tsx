@@ -399,7 +399,17 @@ export function PostEditor({ post, tags }: Props) {
                   date: formatDate(current.publishedAt, interfaceLocale, {
                     time: true,
                   }),
-                })}
+                })}{" "}
+                {!isScheduled && (
+                  <Link
+                    href={`/posts/${current.slug}`}
+                    locale={language}
+                    target="_blank"
+                    className="text-accent underline underline-offset-4"
+                  >
+                    {t("openPost")}
+                  </Link>
+                )}
               </p>
             )}
 

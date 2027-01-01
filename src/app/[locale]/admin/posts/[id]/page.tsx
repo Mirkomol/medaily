@@ -4,6 +4,8 @@ import { requireAdmin } from "@/modules/auth/session";
 import { PostEditor } from "@/modules/posts/editor/post-editor";
 import { getEditorPost, getTags } from "@/modules/posts/service";
 
+export const instant = false;
+
 export async function generateMetadata() {
   const t = await getTranslations("admin.posts");
   return { title: t("title") };

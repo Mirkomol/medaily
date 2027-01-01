@@ -81,7 +81,8 @@ it("fayl saqlanadi, papkadan tashqari nom öqilmaydi", async () => {
   const { key, files } = await processImage(
     await photo(10, 10).png().toBuffer(),
   );
-  await writeFiles(folder, files);
+  // Bir rasm ikki joyga birdan qöyilsa, yozishlar bir-biriga xalaqit bermaydi.
+  await Promise.all([writeFiles(folder, files), writeFiles(folder, files)]);
 
   expect(await readdir(folder)).toHaveLength(2);
   expect(await readMediaFile(folder, `${key}-800.webp`)).not.toBeNull();

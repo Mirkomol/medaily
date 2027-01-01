@@ -3,6 +3,8 @@ import { requireAdmin } from "@/modules/auth/session";
 import { AdminPostList } from "@/modules/posts/admin-post-list";
 import { NewPostButton } from "@/modules/posts/new-post-button";
 
+export const instant = false;
+
 export async function generateMetadata() {
   const t = await getTranslations("admin.posts");
   return { title: t("title") };

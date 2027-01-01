@@ -9,9 +9,22 @@
   },
   "home": {
     "latest": "Sönggi postlar",
-    "loading": "Postlar yuklanmoqda",
     "emptyTitle": "Hali post yöq",
-    "emptyText": "Özbekcha birinchi post nashr etilganda shu yerda körinadi."
+    "emptyText": "Özbekcha birinchi post nashr etilganda shu yerda körinadi.",
+    "topics": "Mavzular",
+    "allTopics": "Hammasi",
+    "minutes": "{minutes} daqiqa",
+    "activity": "Sönggi 90 kunning {count} kunida post chiqqan",
+    "today": "Bugun",
+    "pages": "Sahifalar",
+    "newer": "Yangiroq postlar",
+    "older": "Eskiroq postlar",
+    "page": "{page}-sahifa"
+  },
+  "post": {
+    "readHere": "Özbekcha öqish",
+    "copy": "Nusxalash",
+    "copied": "Nusxalandi"
   },
   "notFound": {
     "title": "Bunday sahifa yöq",
@@ -96,6 +109,7 @@
       "publishing": "Nashr qilinmoqda",
       "publishedAt": "Nashr etilgan: {date}",
       "scheduledAt": "Saytda chiqadi: {date}",
+      "openPost": "Saytda ochish",
       "language": "Post tili",
       "notWritten": "{language}, yozilmagan",
       "emptyTitle": "{language} matn hali yöq",

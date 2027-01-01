@@ -10,6 +10,8 @@ export const isMediaKey = (value: string) => KEY.test(value);
 export const isMediaFile = (value: string) => FILE.test(value);
 
 export const mediaSrc = (key: string) => `/media/${key}-1600.webp`;
+export const mediaSrcSmall = (key: string) => `/media/${mediaFileSmall(key)}`;
+export const mediaFileSmall = (key: string) => `${key}-800.webp`;
 
 /** Saytning öz rasmi bölsa kalitini, aks holda `null` qaytaradi. */
 export const mediaKeyOf = (src: unknown) =>

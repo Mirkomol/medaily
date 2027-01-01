@@ -9,9 +9,22 @@
   },
   "home": {
     "latest": "Latest posts",
-    "loading": "Loading posts",
     "emptyTitle": "No posts yet",
-    "emptyText": "The first post in English will appear here once it is published."
+    "emptyText": "The first post in English will appear here once it is published.",
+    "topics": "Topics",
+    "allTopics": "All",
+    "minutes": "{minutes} min read",
+    "activity": "Posts came out on {count} of the last 90 days",
+    "today": "Today",
+    "pages": "Pages",
+    "newer": "Newer posts",
+    "older": "Older posts",
+    "page": "Page {page}"
+  },
+  "post": {
+    "readHere": "Read in English",
+    "copy": "Copy",
+    "copied": "Copied"
   },
   "notFound": {
     "title": "This page does not exist",
@@ -96,6 +109,7 @@
       "publishing": "Publishing",
       "publishedAt": "Published: {date}",
       "scheduledAt": "Goes live: {date}",
+      "openPost": "Open on the site",
       "language": "Post language",
       "notWritten": "{language}, not written",
       "emptyTitle": "No {language} text yet",

@@ -8,6 +8,7 @@
   --line: light-dark(#e2e5ec, #2c303a);
   --tint: light-dark(#f1f4fb, #1e222b);
   --accent: light-dark(#1f43b5, #a3b6ff);
+  --tick: light-dark(#c6ccd9, #434957);
 }
 
 :root[data-theme="light"] {
@@ -25,7 +26,9 @@
   --color-line: var(--line);
   --color-tint: var(--tint);
   --color-accent: var(--accent);
-  --font-serif: var(--font-literata), Georgia, serif;
+  --color-tick: var(--tick);
+  --font-serif:
+    var(--font-literata-latin), var(--font-literata), Georgia, serif;
   --font-sans: var(--font-onest), system-ui, sans-serif;
 }
 
@@ -103,8 +106,10 @@
   }
 
   .prose blockquote {
-    border-left: 3px solid var(--accent);
-    padding-left: 1.25rem;
+    color: var(--accent);
+    font-size: clamp(1.5rem, 5vw, 1.75rem);
+    line-height: 1.4;
+    text-wrap: balance;
   }
 
   .prose blockquote > * + * {
@@ -126,6 +131,16 @@
     overflow-x: auto;
     padding: 1rem 1.25rem;
     line-height: 1.6;
+  }
+
+  /* Öquvchi sahifasida kod tepasida tili va nusxalash tugmasi turadi. */
+  .prose .code-block {
+    background: var(--tint);
+    border-radius: 4px;
+  }
+
+  .prose .code-block pre {
+    padding-top: 0.25rem;
   }
 
   .prose img {

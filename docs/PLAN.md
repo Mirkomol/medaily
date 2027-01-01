@@ -1,6 +1,6 @@
 # medaily: arxitektura va reja
 
-Holati: tasdiqlangan (2027-01-01). Tugagan bosqichlar: 1 (maket), 2 (asos), 3 (admin).
+Holati: tasdiqlangan (2027-01-01). Tugagan bosqichlar: 1 (maket), 2 (asos), 3 (admin), 4 (ochiq sayt).
 
 ## Intervyuda kelishilgan
 
@@ -29,16 +29,16 @@ server uchun mikroservislar ortiqcha murakkablik bölar edi.
                                                    `- tungi zaxira -> yopiq GitHub repo
 ```
 
-| Qism     | Tanlov                                               | Sabab                                                                                                           |
-| -------- | ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| Ilova    | Next.js 16 (App Router), React 19, TypeScript strict | Sayt va admin bitta kodda; tayyor sahifa keshdan beriladi, post özgarganda faqat shu postning keshi yangilanadi |
-| Baza     | SQLite (WAL) + Drizzle                               | Alohida server kerak emas, Pi uchun yengil, zaxirasi bitta fayl                                                 |
-| Muharrir | Tiptap, JSON saqlanadi                               | Medium'dagidek yozish; öquvchiga muharrir kodi yuborilmaydi                                                     |
-| Kirish   | Better Auth: passkey + parol                         | Touch ID bilan kirish; ochiq röyxatdan ötish öchiq                                                              |
-| Qidiruv  | SQLite FTS5                                          | Tashqi xizmatsiz; `ö`, `o'` va `oʻ` bir xil topiladi                                                            |
-| Tillar   | next-intl, `/uz`, `/en`, `/ru`                       | Alohida URL va `hreflang`                                                                                       |
-| Rasmlar  | sharp                                                | Qayta kodlash, ölchamlar, EXIF (joylashuv) olib tashlanadi                                                      |
-| Sifat    | Biome, Vitest, Playwright, GitHub Actions            | Har push'da tekshiruv                                                                                           |
+| Qism     | Tanlov                                               | Sabab                                                                                                                                        |
+| -------- | ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Ilova    | Next.js 16 (App Router), React 19, TypeScript strict | Sayt va admin bitta kodda; post har sörovda bazadan öqiladi: SQLite tez, rejalashtirilgan post öz vaqtida chiqadi, kesh yangilash kerak emas |
+| Baza     | SQLite (WAL) + Drizzle                               | Alohida server kerak emas, Pi uchun yengil, zaxirasi bitta fayl                                                                              |
+| Muharrir | Tiptap, JSON saqlanadi                               | Medium'dagidek yozish; öquvchiga muharrir kodi yuborilmaydi                                                                                  |
+| Kirish   | Better Auth: passkey + parol                         | Touch ID bilan kirish; ochiq röyxatdan ötish öchiq                                                                                           |
+| Qidiruv  | SQLite FTS5                                          | Tashqi xizmatsiz; `ö`, `o'` va `oʻ` bir xil topiladi                                                                                         |
+| Tillar   | next-intl, `/uz`, `/en`, `/ru`                       | Alohida URL va `hreflang`                                                                                                                    |
+| Rasmlar  | sharp                                                | Qayta kodlash, ölchamlar, EXIF (joylashuv) olib tashlanadi                                                                                   |
+| Sifat    | Biome, Vitest, Playwright, GitHub Actions            | Har push'da tekshiruv                                                                                                                        |
 
 ### Kod tuzilishi
 

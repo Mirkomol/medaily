@@ -4,8 +4,9 @@ import { hasLocale } from "next-intl";
 import { getRequestConfig } from "next-intl/server";
 import { routing } from "./routing";
 
-export default getRequestConfig(async () => {
-  const locale = await rootParams.locale();
+export default getRequestConfig(async ({ locale: requested }) => {
+  // Route handler ichida root params ishlamaydi: u yerda til aniq beriladi.
+  const locale = requested ?? (await rootParams.locale());
   if (!hasLocale(routing.locales, locale)) notFound();
 
   return {

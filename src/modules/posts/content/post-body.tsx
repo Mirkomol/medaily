@@ -1,10 +1,17 @@
 import type { JSONContent } from "@tiptap/core";
 import { renderToReactElement } from "@tiptap/static-renderer/pm/react";
 import { mediaKeyOf, mediaSrcSet } from "@/modules/media/url";
+import { CodeBlock } from "./code-block";
 import { postExtensions } from "./extensions";
 
 /** Saqlangan hujjatni HTML'ga aylantiradi. Brauzerga muharrir kodi ketmaydi. */
-export function PostBody({ content }: { content: JSONContent }) {
+export function PostBody({
+  content,
+  copyLabels,
+}: {
+  content: JSONContent;
+  copyLabels: { copy: string; copied: string };
+}) {
   return (
     <div className="prose">
       {renderToReactElement({
@@ -12,6 +19,11 @@ export function PostBody({ content }: { content: JSONContent }) {
         extensions: postExtensions,
         options: {
           nodeMapping: {
+            codeBlock: ({ node, children }) => (
+              <CodeBlock language={node.attrs.language} labels={copyLabels}>
+                {children}
+              </CodeBlock>
+            ),
             image: ({ node }) => {
               const { src, alt, width, height } = node.attrs;
               const key = mediaKeyOf(src);

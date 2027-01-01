@@ -50,6 +50,7 @@ it("bösh hujjatni taniydi", () => {
 it("hujjatni HTML'ga xavfsiz aylantiradi", () => {
   const html = renderToStaticMarkup(
     <PostBody
+      copyLabels={{ copy: "Nusxalash", copied: "Nusxalandi" }}
       content={doc(
         text("<b>x</b>", [{ type: "bold" }]),
         {

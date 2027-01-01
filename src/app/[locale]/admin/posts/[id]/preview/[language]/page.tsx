@@ -5,6 +5,8 @@ import { PostBody } from "@/modules/posts/content/post-body";
 import { getEditorPost } from "@/modules/posts/service";
 import { Link } from "@/shared/i18n/navigation";
 
+export const instant = false;
+
 export async function generateMetadata() {
   const t = await getTranslations("admin.editor");
   return { title: t("preview") };
@@ -14,9 +16,10 @@ export default async function PreviewPage({
   params,
 }: PageProps<"/[locale]/admin/posts/[id]/preview/[language]">) {
   await requireAdmin();
-  const [{ id, language }, t] = await Promise.all([
+  const [{ id, language }, t, labels] = await Promise.all([
     params,
     getTranslations("admin.preview"),
+    getTranslations("post"),
   ]);
   const post = await getEditorPost(Number(id));
   const translation = post?.translations.find(
@@ -41,7 +44,10 @@ export default async function PreviewPage({
         <h1 className="mb-8 font-serif text-[clamp(31px,5vw,48px)] leading-[1.12] font-semibold tracking-[-0.025em] text-balance">
           {translation.title}
         </h1>
-        <PostBody content={translation.content} />
+        <PostBody
+          content={translation.content}
+          copyLabels={{ copy: labels("copy"), copied: labels("copied") }}
+        />
       </main>
     </div>
   );

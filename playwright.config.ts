@@ -1,6 +1,7 @@
 import { defineConfig } from "@playwright/test";
 
-const port = 3100;
+// Port band bölsa: E2E_PORT=3199 npm run test:e2e
+const port = Number(process.env.E2E_PORT ?? 3100);
 const env = {
   DATABASE_PATH: "./data/e2e.db",
   MEDIA_PATH: "./data/e2e-media",
