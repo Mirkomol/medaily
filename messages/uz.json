@@ -9,7 +9,6 @@
   },
   "home": {
     "latest": "Sönggi postlar",
-    "loading": "Postlar yuklanmoqda",
     "emptyTitle": "Hali post yöq",
     "emptyText": "Özbekcha birinchi post nashr etilganda shu yerda körinadi.",
     "topics": "Mavzular",
@@ -23,7 +22,6 @@
     "page": "{page}-sahifa"
   },
   "post": {
-    "loading": "Post yuklanmoqda",
     "readHere": "Özbekcha öqish",
     "copy": "Nusxalash",
     "copied": "Nusxalandi"

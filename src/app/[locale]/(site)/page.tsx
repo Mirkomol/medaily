@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import { io } from "next/cache";
 import { getLocale, getTranslations } from "next-intl/server";
-import { Suspense } from "react";
 import { PostFeed } from "@/modules/posts/post-feed";
-import { PostFeedLoading } from "@/modules/posts/post-feed-loading";
 import { locales } from "@/shared/i18n/locales";
 import { pagePath, readPage } from "@/shared/page-number";
 import { pageMetadata } from "@/shared/seo";
 
 type Props = PageProps<"/[locale]">;
+
+// Baza millisekundda javob beradi, shuning uchun sahifa töliq tayyor bölgach
+// yuboriladi: `Suspense` bölsa, uzun matn yashirin kelib, skript bilan ochiladi.
+export const instant = false;
 
 export async function generateMetadata({
   searchParams,
@@ -40,14 +42,6 @@ export async function generateMetadata({
   };
 }
 
-export default function HomePage({ searchParams }: Props) {
-  return (
-    <Suspense fallback={<PostFeedLoading />}>
-      <Feed searchParams={searchParams} />
-    </Suspense>
-  );
-}
-
-async function Feed({ searchParams }: Pick<Props, "searchParams">) {
+export default async function HomePage({ searchParams }: Props) {
   return <PostFeed page={await readPage(searchParams)} />;
 }

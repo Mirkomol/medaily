@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import sharp from "sharp";
 
-const SITE = "http://localhost:3100";
+const SITE = `http://localhost:${process.env.E2E_PORT ?? 3100}`;
 const POST = "/uz/posts/masofa-sensori-sovuqda-nega-adashadi";
 
 test("bosh manzil brauzer tiliga yönaltiradi", async ({ page, browser }) => {
@@ -213,4 +213,14 @@ test("havola ulashilganda sarlavha, tarjimalar va rasm topiladi", async ({
       height: 630,
     });
   }
+});
+
+test("post JavaScript'siz ham öqiladi", async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto(POST);
+  await expect(
+    page.getByText("Havo sovisa, tovush sekinlashadi"),
+  ).toBeVisible();
+  await context.close();
 });

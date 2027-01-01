@@ -27,7 +27,8 @@
   --color-tint: var(--tint);
   --color-accent: var(--accent);
   --color-tick: var(--tick);
-  --font-serif: var(--font-literata), Georgia, serif;
+  --font-serif:
+    var(--font-literata-latin), var(--font-literata), Georgia, serif;
   --font-sans: var(--font-onest), system-ui, sans-serif;
 }
 

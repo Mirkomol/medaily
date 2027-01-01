@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getLocale, getTranslations } from "next-intl/server";
-import { Suspense } from "react";
+import { getLocale } from "next-intl/server";
 import { PostArticle } from "@/modules/posts/post-article";
 import { getPost } from "@/modules/posts/service";
 import { pageMetadata } from "@/shared/seo";
 
 type Props = PageProps<"/[locale]/posts/[slug]">;
+
+export const instant = false;
 
 async function loadPost(params: Props["params"]) {
   const [{ slug }, locale] = await Promise.all([params, getLocale()]);
@@ -39,15 +40,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function PostPage({ params }: Props) {
-  const t = await getTranslations("post");
-  return (
-    <Suspense fallback={<p className="min-h-dvh text-muted">{t("loading")}</p>}>
-      <Article params={params} />
-    </Suspense>
-  );
-}
-
-async function Article({ params }: Pick<Props, "params">) {
   const post = await loadPost(params);
   // Odatda notanish manzilni `proxy` 404 bilan qaytaradi; bu zaxira tekshiruv.
   if (!post) notFound();

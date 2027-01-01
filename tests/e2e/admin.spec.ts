@@ -354,3 +354,15 @@ test.describe("admin", () => {
     expect(overflow).toBeLessThanOrEqual(0);
   });
 });
+
+test.describe("JavaScript hali yuklanmagan", () => {
+  test.use({ storageState: adminState });
+
+  test("maydon va tugmalar bloklangan turadi", async ({ page }) => {
+    await page.route("**/_next/static/**/*.js", (route) => route.abort());
+    await page.goto("/uz/admin/posts/1");
+    await expect(title(page)).toBeDisabled();
+    await page.goto("/uz/admin");
+    await expect(page.getByRole("button", { name: "Chiqish" })).toBeDisabled();
+  });
+});

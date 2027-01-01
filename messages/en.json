@@ -9,7 +9,6 @@
   },
   "home": {
     "latest": "Latest posts",
-    "loading": "Loading posts",
     "emptyTitle": "No posts yet",
     "emptyText": "The first post in English will appear here once it is published.",
     "topics": "Topics",
@@ -23,7 +22,6 @@
     "page": "Page {page}"
   },
   "post": {
-    "loading": "Loading post",
     "readHere": "Read in English",
     "copy": "Copy",
     "copied": "Copied"

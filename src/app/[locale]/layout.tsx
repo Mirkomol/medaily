@@ -1,15 +1,25 @@
 import type { Metadata } from "next";
 import { Literata, Onest } from "next/font/google";
+import localFont from "next/font/local";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import { routing } from "@/shared/i18n/routing";
 import { themeScript } from "@/shared/ui/theme";
 import "../globals.css";
 
-// `subsets` faqat oldindan yuklanadigan fayllarni belgilaydi: kirill harflari
-// sahifada uchrasa, brauzer ularni özi yuklab oladi.
+// Lotin harflari: Google'dagi Literata'ning özi, faqat saytda ishlatiladigan
+// qalinlik va ölchamlar qoldirilgan (108 KB örniga 60 KB):
+// fonttools varLib.instancer literata.woff2 wght=400:700 opsz=18:72
+const literataLatin = localFont({
+  src: "../../shared/ui/fonts/literata-latin.woff2",
+  weight: "400 700",
+  variable: "--font-literata-latin",
+  adjustFontFallback: false,
+});
+
+// Qolgan yozuvlar, masalan kirill: sahifada uchrasa, brauzer özi yuklab oladi.
 const literata = Literata({
-  subsets: ["latin"],
+  preload: false,
   axes: ["opsz"],
   variable: "--font-literata",
 });
@@ -43,7 +53,7 @@ export default async function RootLayout({
   return (
     <html
       lang={locale}
-      className={`${literata.variable} ${onest.variable} antialiased`}
+      className={`${literataLatin.variable} ${literata.variable} ${onest.variable} antialiased`}
       suppressHydrationWarning
     >
       <head>
