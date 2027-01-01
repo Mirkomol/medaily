@@ -5,6 +5,7 @@
   },
   "header": {
     "language": "Til",
+    "search": "Qidirish",
     "toggleTheme": "Yorug' yoki qorong'i rejim"
   },
   "home": {
@@ -26,6 +27,29 @@
     "copy": "Nusxalash",
     "copied": "Nusxalandi"
   },
+  "search": {
+    "title": "Qidiruv",
+    "label": "Postlar ichidan qidirish",
+    "submit": "Qidirish",
+    "found": "{count, plural, =0 {Hech narsa topilmadi} other {# ta post topildi}}",
+    "advice": "Sözni qisqaroq yozib köring yoki boshqa söz bilan qidiring.",
+    "newer": "Oldingi natijalar",
+    "older": "Keyingi natijalar"
+  },
+  "comments": {
+    "title": "Izohlar",
+    "empty": "Hali izoh yöq.",
+    "name": "Ismingiz",
+    "text": "Fikringiz",
+    "submit": "Izoh yuborish",
+    "sending": "Yuborilmoqda",
+    "note": "Muallif tasdiqlagach körinadi.",
+    "sent": "Izoh yuborildi. Muallif tasdiqlagach shu yerda körinadi.",
+    "invalid": "Ism va izohni yozing.",
+    "tooMany": "Hozir izohlar juda köp. Birozdan keyin qayta yuboring.",
+    "closed": "Bu post saytdan olingan, izoh yuborib bölmaydi.",
+    "failed": "Izoh yuborilmadi. Internetni tekshirib, qayta urinib köring."
+  },
   "notFound": {
     "title": "Bunday sahifa yöq",
     "text": "Havola eskirgan yoki notög'ri yozilgan bölishi mumkin.",
@@ -39,6 +63,8 @@
   "admin": {
     "nav": {
       "posts": "Postlar",
+      "comments": "{count, plural, =0 {Izohlar} other {Izohlar (#)}}",
+      "stats": "Statistika",
       "security": "Xavfsizlik",
       "signOut": "Chiqish",
       "label": "Boshqaruv"
@@ -86,6 +112,29 @@
       "changed": "özgarishlar nashr etilmagan",
       "updated": "Özgartirilgan: {date}",
       "createFailed": "Post yaratilmadi. Qayta urinib köring."
+    },
+    "comments": {
+      "title": "Izohlar",
+      "pending": "Tasdiq kutmoqda",
+      "noPending": "Yangi izoh yöq.",
+      "approved": "Saytda körinadi",
+      "approve": "Tasdiqlash",
+      "remove": "Öchirish",
+      "removeConfirm": "Izoh butunlay öchirilsinmi? Uni qaytarib bölmaydi.",
+      "failed": "Amal bajarilmadi. Sahifani yangilab, qayta urinib köring."
+    },
+    "stats": {
+      "title": "Statistika",
+      "empty": "Hali hech kim post öqimagan.",
+      "total": "Oxirgi {days} kunda {count} marta öqilgan",
+      "chart": "Kunlik öqishlar. Eng köpi {max} ta: {date}",
+      "byDay": "Kunlar böyicha jadval",
+      "day": "Kun",
+      "reads": "Öqishlar",
+      "post": "Post",
+      "recent": "{days} kunda",
+      "allTime": "Jami",
+      "note": "Bir odam bitta postni bir kunda necha marta ochsa ham, bitta öqish sanaladi. Siz kirgan brauzerdagi öqishlar hisobga olinmaydi. Cookie ishlatilmaydi, IP manzil saqlanmaydi."
     },
     "editor": {
       "back": "Postlar",

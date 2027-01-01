@@ -3,7 +3,7 @@
  * `proxy` ham ishlatadi, shuning uchun bu yerga muharrir kodi ulanmaydi.
  */
 import type { JSONContent } from "@tiptap/core";
-import { and, desc, eq, gt, isNotNull, lte } from "drizzle-orm";
+import { and, desc, eq, gt, inArray, isNotNull, lte } from "drizzle-orm";
 import type { Database } from "@/shared/db/client";
 import type { Locale } from "@/shared/i18n/locales";
 import { readingMinutes, summarize } from "./content/text";
@@ -21,6 +21,8 @@ export type Tag = { slug: string; name: string };
 
 export type PostSummary = {
   id: number;
+  /** Postning shu tildagi nusxasi. */
+  translationId: number;
   slug: string;
   title: string;
   excerpt: string;
@@ -40,7 +42,7 @@ export type PublishedPost = PostSummary & {
 
 export type PostAddress = { locale: Locale; slug: string };
 
-type Scope = { locale: Locale; now: Date; tag?: string };
+type Scope = { locale: Locale; now: Date; tag?: string; ids?: number[] };
 
 const isPublished = (now: Date) =>
   and(
@@ -49,17 +51,19 @@ const isPublished = (now: Date) =>
     lte(postTranslations.publishedAt, now),
   );
 
-const inScope = ({ locale, now, tag }: Scope) =>
+const inScope = ({ locale, now, tag, ids }: Scope) =>
   and(
     eq(postTranslations.locale, locale),
     isPublished(now),
     tag ? eq(tags.slug, tag) : undefined,
+    ids ? inArray(postTranslations.id, ids) : undefined,
   );
 
 const selectPublished = (db: Database) =>
   db
     .select({
       id: postTranslations.postId,
+      translationId: postTranslations.id,
       slug: postTranslations.slug,
       title: postRevisions.title,
       excerpt: postRevisions.excerpt,
@@ -122,6 +126,22 @@ export function listPublished(
       return [summary];
     });
 }
+
+/** Shu nusxalardan saytda ochiq turganlari, tartibi saqlanadi. */
+export function filterOpen(db: Database, ids: number[], now: Date): number[] {
+  const open = new Set(
+    db
+      .select({ id: postTranslations.id })
+      .from(postTranslations)
+      .where(and(inArray(postTranslations.id, ids), isPublished(now)))
+      .all()
+      .map(({ id }) => id),
+  );
+  return ids.filter((id) => open.has(id));
+}
+
+export const isOpen = (db: Database, translationId: number, now: Date) =>
+  filterOpen(db, [translationId], now).length > 0;
 
 /** `since` dan keyin chiqqan postlarning sanalari. */
 export function listPublishedDates(

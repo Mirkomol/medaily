@@ -1,6 +1,7 @@
 import "server-only";
 import { io } from "next/cache";
 import { cache } from "react";
+import { findMatches } from "@/modules/search/repository";
 import { getDatabase } from "@/shared/db/client";
 import type { Locale } from "@/shared/i18n/locales";
 import { ACTIVITY_DAYS, buildActivity } from "./activity";
@@ -30,6 +31,36 @@ export async function getPostPage({
   return {
     posts: posts.slice(0, PAGE_SIZE),
     hasOlder: posts.length > PAGE_SIZE,
+  };
+}
+
+/** Qidiruv natijalari: eng mos post birinchi. */
+export async function searchPosts({
+  locale,
+  query,
+  page,
+}: {
+  locale: Locale;
+  query: string;
+  page: number;
+}) {
+  await io();
+  const db = getDatabase();
+  const now = new Date();
+  const ids = published.filterOpen(db, findMatches(db, { locale, query }), now);
+  const shown = ids.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const posts = published.listPublished(db, {
+    locale,
+    now,
+    ids: shown,
+    limit: PAGE_SIZE,
+  });
+  return {
+    posts: posts.sort(
+      (a, b) => shown.indexOf(a.translationId) - shown.indexOf(b.translationId),
+    ),
+    total: ids.length,
+    hasOlder: ids.length > page * PAGE_SIZE,
   };
 }
 
@@ -74,6 +105,13 @@ export async function getAddresses() {
 export async function getAdminPosts() {
   await io();
   return repository.listForAdmin(getDatabase());
+}
+
+/** Kalit: postning bitta tildagi nusxasi (`translationId`). */
+export async function getPostTitles(ids: number[]) {
+  await io();
+  const titles = repository.listTitles(getDatabase(), ids, new Date());
+  return new Map(titles.map((post) => [post.id, post]));
 }
 
 export async function getEditorPost(id: number) {

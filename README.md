@@ -2,7 +2,7 @@
 
 Uch tilli (özbekcha, inglizcha, ruscha) shaxsiy blog. Raspberry Pi 5'da ishlashga möljallangan.
 
-Hozir tayyor: ochiq sayt (bosh sahifa, post, mavzular, RSS, sitemap, ulashish rasmi) va boshqaruv paneli (kirish, vizual muharrir, avtosaqlash, rasm yuklash, nashr qilish). Qidiruv, izohlar va statistika hali yöq. Keyingi qadamlar [docs/PLAN.md](docs/PLAN.md) faylida.
+Hozir tayyor: ochiq sayt (bosh sahifa, post, mavzular, qidiruv, izohlar, RSS, sitemap, ulashish rasmi) va boshqaruv paneli (kirish, vizual muharrir, avtosaqlash, rasm yuklash, nashr qilish, izohlarni tasdiqlash, cookie'siz statistika). Docker va zaxira hali yöq. Keyingi qadamlar [docs/PLAN.md](docs/PLAN.md) faylida.
 
 ## Ishga tushirish
 

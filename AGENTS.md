@@ -9,7 +9,8 @@ Arxitektura va bosqichlar: `docs/PLAN.md`.
 - Har bir sahifa `instant = false` eksport qiladi: ma'lumot har sörovda öqiladi, aks holda `next dev` ogohlantiradi.
 - Ochiq sahifalar `Suspense`siz töliq yuboriladi: aks holda uzun post yashirin kelib, skript bilan ochiladi.
 - Sana `formatDate` bilan yoziladi: Chrome özbekcha oy nomlarini bilmaydi.
-- Migratsiya `npm run db:migrate` bilan ishga tushiriladi: u jadval qayta yaratilganda bog'langan qatorlarni saqlab qoladi.
+- Migratsiya `npm run db:migrate` bilan ishga tushiriladi: u jadval qayta yaratilganda bog'langan qatorlarni saqlab qoladi va qidiruv jadvalini qayta tuzadi.
+- Qidiruv jadvali `posts/repository.ts` ichida, nashr bilan bitta tranzaksiyada yangilanadi. Baza ham, sörov ham `foldText`dan ötadi.
 - Özbekcha matnda `o'` örniga `ö` yoziladi. UI matni faqat `messages/*.json` ichida, uchala tilda.
 - Sxema özgarsa: `npm run db:generate`, migratsiya fayli ham commit qilinadi.
 

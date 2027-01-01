@@ -1,8 +1,14 @@
 import type { JSONContent } from "@tiptap/core";
-import { and, eq, ne, sql } from "drizzle-orm";
-import type { Database } from "@/shared/db/client";
+import { and, eq, inArray, ne, sql } from "drizzle-orm";
+import {
+  addToIndex,
+  clearIndex,
+  removeFromIndex,
+} from "@/modules/search/repository";
+import type { Connection, Database } from "@/shared/db/client";
 import type { Locale } from "@/shared/i18n/locales";
 import { isEmptyDocument } from "./content/document";
+import { plainText } from "./content/text";
 import {
   postRevisions,
   posts,
@@ -13,9 +19,6 @@ import {
   tagTranslations,
 } from "./schema";
 import { slugify } from "./slug";
-
-type Transaction = Parameters<Parameters<Database["transaction"]>[0]>[0];
-type Connection = Database | Transaction;
 
 const isChanged = sql<number>`coalesce(
   ${postTranslations.title} <> ${postRevisions.title}
@@ -133,7 +136,15 @@ export function createPost(db: Database): number {
 
 /** Tarjimalar, nusxalar va eski havolalar ham birga öchadi. */
 export function deletePost(db: Database, id: number) {
-  db.delete(posts).where(eq(posts.id, id)).run();
+  db.transaction((tx) => {
+    const translations = tx
+      .select({ id: postTranslations.id })
+      .from(postTranslations)
+      .where(eq(postTranslations.postId, id))
+      .all();
+    for (const translation of translations) removeFromIndex(tx, translation.id);
+    tx.delete(posts).where(eq(posts.id, id)).run();
+  });
 }
 
 type Key = { postId: number; locale: Locale };
@@ -260,7 +271,7 @@ export function changeSlug(db: Database, key: Key, text: string): SlugResult {
 }
 
 function freeSlug(
-  tx: Transaction,
+  tx: Connection,
   locale: Locale,
   title: string,
   ids: { postId: number; id: number },
@@ -317,16 +328,98 @@ export function publish(
       .set({ ...published, publishedRevisionId: revision.id })
       .where(whereKey(key))
       .run();
+    addToIndex(tx, searchEntry({ ...draft, locale: key.locale }));
     return { ok: true, ...published };
   });
 }
 
 /** Post saytdan olinadi; matni va havolasi qoralamada qoladi. */
 export function unpublish(db: Database, key: Key) {
-  db.update(postTranslations)
-    .set({ publishedAt: null, publishedRevisionId: null })
-    .where(whereKey(key))
-    .run();
+  db.transaction((tx) => {
+    const closed = tx
+      .update(postTranslations)
+      .set({ publishedAt: null, publishedRevisionId: null })
+      .where(whereKey(key))
+      .returning({ id: postTranslations.id })
+      .get();
+    if (closed) removeFromIndex(tx, closed.id);
+  });
+}
+
+const searchEntry = ({
+  id,
+  locale,
+  title,
+  excerpt,
+  content,
+}: Draft & { id: number; locale: Locale }) => ({
+  id,
+  locale,
+  title,
+  body: `${excerpt} ${plainText(content)}`,
+});
+
+/**
+ * Qidiruv jadvalini nashr etilgan nusxalardan qaytadan tuzadi. Migratsiyadan
+ * keyin chaqiriladi: eski postlar ham, soddalashtirish qoidasi özgargan
+ * postlar ham tög'ri topiladi.
+ */
+export function rebuildSearchIndex(db: Database) {
+  db.transaction((tx) => {
+    clearIndex(tx);
+    const published = tx
+      .select({
+        id: postTranslations.id,
+        locale: postTranslations.locale,
+        title: postRevisions.title,
+        excerpt: postRevisions.excerpt,
+        content: postRevisions.content,
+      })
+      .from(postTranslations)
+      .innerJoin(
+        postRevisions,
+        eq(postRevisions.id, postTranslations.publishedRevisionId),
+      )
+      .all();
+    for (const post of published) addToIndex(tx, searchEntry(post));
+  });
+}
+
+export type PostTitle = {
+  id: number;
+  locale: Locale;
+  slug: string | null;
+  title: string;
+  isOpen: boolean;
+};
+
+/** Izoh va statistika yonida postni körsatish uchun. */
+export function listTitles(
+  db: Database,
+  ids: number[],
+  now: Date,
+): PostTitle[] {
+  return db
+    .select({
+      id: postTranslations.id,
+      locale: postTranslations.locale,
+      slug: postTranslations.slug,
+      title: postTranslations.title,
+      publishedTitle: postRevisions.title,
+      publishedAt: postTranslations.publishedAt,
+    })
+    .from(postTranslations)
+    .leftJoin(
+      postRevisions,
+      eq(postRevisions.id, postTranslations.publishedRevisionId),
+    )
+    .where(inArray(postTranslations.id, ids))
+    .all()
+    .map(({ publishedTitle, publishedAt, title, ...post }) => ({
+      ...post,
+      title: publishedTitle ?? title,
+      isOpen: publishedAt !== null && publishedAt <= now,
+    }));
 }
 
 export function setCover(db: Database, id: number, coverKey: string | null) {

@@ -35,7 +35,14 @@ async function publish(page: Page, button = "Nashr qilish") {
 
 test.describe("kirmagan odam", () => {
   test("admin sahifalari va rasm yuklash yopiq", async ({ page, request }) => {
-    for (const path of ["", "/security", "/posts/1", "/posts/1/preview/uz"]) {
+    for (const path of [
+      "",
+      "/comments",
+      "/stats",
+      "/security",
+      "/posts/1",
+      "/posts/1/preview/uz",
+    ]) {
       await page.goto(`/uz/admin${path}`);
       await expect(page).toHaveURL(/\/uz\/admin\/login$/);
     }

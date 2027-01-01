@@ -2,16 +2,12 @@
 
 import { refresh } from "next/cache";
 import { z } from "zod";
-import { getAdmin } from "@/modules/auth/session";
+import { authorized } from "@/modules/auth/authorized";
 import { isMediaKey } from "@/modules/media/url";
 import { getDatabase } from "@/shared/db/client";
 import { locales } from "@/shared/i18n/locales";
 import { parseDocument } from "./content/document";
 import * as repository from "./repository";
-
-// Action ochiq HTTP manzil kabi chaqirilishi mumkin: har biri ruxsatni va
-// kelgan ma'lumotni özi tekshiradi.
-type Failure = { ok: false; error: "signedOut" | "invalid" };
 
 const id = z.number().int().positive();
 const key = z.object({ postId: id, locale: z.enum(locales) });
@@ -27,17 +23,6 @@ const draft = z.object({
     return z.NEVER;
   }),
 });
-
-async function authorized<Input, Result>(
-  schema: z.ZodType<Input>,
-  input: unknown,
-  run: (input: Input) => Result,
-): Promise<Result | Failure> {
-  if (!(await getAdmin())) return { ok: false, error: "signedOut" };
-  const parsed = schema.safeParse(input);
-  if (!parsed.success) return { ok: false, error: "invalid" };
-  return run(parsed.data);
-}
 
 export async function createPostAction() {
   return authorized(z.undefined(), undefined, () => ({

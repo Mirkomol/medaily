@@ -22,6 +22,20 @@
       "when": 1798804568420,
       "tag": "0002_drop_post_status",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1798818841798,
+      "tag": "0003_comments_views",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1798818842882,
+      "tag": "0004_search_index",
+      "breakpoints": true
     }
   ]
 }

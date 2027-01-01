@@ -1,6 +1,6 @@
 # medaily: arxitektura va reja
 
-Holati: tasdiqlangan (2027-01-01). Tugagan bosqichlar: 1 (maket), 2 (asos), 3 (admin), 4 (ochiq sayt).
+Holati: tasdiqlangan (2027-01-01). Tugagan bosqichlar: 1 (maket), 2 (asos), 3 (admin), 4 (ochiq sayt), 5 (qidiruv, izohlar, statistika).
 
 ## Intervyuda kelishilgan
 
@@ -56,20 +56,21 @@ tög'ridan-tög'ri murojaat qilmaydi.
 
 ### Asosiy jadvallar
 
-`comments` va `daily_views` 5-bosqichda qöshiladi.
-
 - `posts`: muqova
 - `post_translations`: bitta tildagi ishchi nusxa: sarlavha, slug, qisqa matn, JSON matn, nashr sanasi. Har til alohida nashr etiladi; rejalashtirilgan postning sanasi kelajakda
 - `post_revisions`: har nashrda yaratiladigan özgarmas nusxa. Öquvchi shuni köradi, tahrir esa qayta nashr etilmaguncha saytga chiqmaydi
 - `slug_redirects`: slug özgarsa, eski havola ishlayveradi
-- `tags`, `post_tags`, `media`, `comments`, `daily_views`, Better Auth jadvallari
+- `comments`: postning bitta tildagi nusxasiga yozilgan izoh; `approved_at` bösh bölsa, tasdiq kutyapti
+- `daily_views`: har post uchun kunlik öqishlar soni, boshqa hech narsa
+- `search_index`: FTS5 jadvali, nashr etilgan nusxalardan tuziladi va istalgan payt qayta tuzilishi mumkin
+- `tags`, `post_tags`, `media`, Better Auth jadvallari
 
 ## Xavfsizlik va maxfiylik
 
 - Routerda port ochilmaydi; konteyner root bölmagan foydalanuvchi bilan ishlaydi.
 - Har bir admin amali serverda ruxsatni qayta tekshiradi.
-- Izohlar oddiy matn: HTML yöq, tezlik cheklovi va yashirin maydon bilan spam himoyasi.
-- Statistika cookie'siz; IP manzil saqlanmaydi.
+- Izohlar oddiy matn: HTML yöq. Spamga qarshi: yashirin maydon, bitta manzildan 10 daqiqada 5 ta izoh, tasdiq navbatida köpi bilan 100 ta izoh.
+- Statistika cookie'siz. Bir odamning bir kundagi takror öqishi sanalmaydi: buning uchun IP va brauzer nomining xeshi faqat xotirada, köpi bilan bir kun turadi. Öqishlar va izohlar bilan birga IP manzil saqlanmaydi.
 - Parollar, tokenlar, baza va postlar ommaviy repoga tushmaydi.
 
 ## Zaxira
