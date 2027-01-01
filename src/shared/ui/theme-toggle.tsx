@@ -1,6 +1,19 @@
 "use client";
 
+import { useLayoutEffect } from "react";
 import { THEME_KEY } from "./theme";
+
+/** 404 sahifasini brauzer chizadi va u yerda themeScript ishlamaydi. */
+function restoreTheme() {
+  try {
+    const saved = localStorage.getItem(THEME_KEY);
+    if (saved === "light" || saved === "dark") {
+      document.documentElement.dataset.theme = saved;
+    }
+  } catch {
+    // Xotira yopiq: tizim rejimi qoladi.
+  }
+}
 
 function toggleTheme() {
   const root = document.documentElement;
@@ -18,6 +31,8 @@ function toggleTheme() {
 }
 
 export function ThemeToggle({ label }: { label: string }) {
+  useLayoutEffect(restoreTheme, []);
+
   return (
     <button
       type="button"

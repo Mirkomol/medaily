@@ -58,6 +58,18 @@ test("notanish manzil 404 sahifasini körsatadi", async ({ page }) => {
   ).toBeVisible();
 });
 
+test("tanlangan rang rejimi 404 sahifasida ham saqlanadi", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/uz");
+  await page.getByRole("button", { name: "Yorug' yoki qorong'i" }).click();
+
+  await page.goto("/uz/bunday/sahifa");
+  await expect(
+    page.getByRole("heading", { name: "Bunday sahifa yöq" }),
+  ).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+});
+
 test("telefon kengligida sahifa yonga surilmaydi", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
   await page.goto("/uz");

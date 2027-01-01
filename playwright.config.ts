@@ -17,7 +17,9 @@ export default defineConfig({
   },
   webServer: {
     // Avval `npm run build` ishlatilgan bölishi kerak.
-    command: "npm run db:migrate && npm run db:seed && npm run start",
+    // Baza har safar noldan yaratiladi, eski ma'lumot natijani buzmaydi.
+    command:
+      "rm -f data/e2e.db data/e2e.db-shm data/e2e.db-wal && npm run db:migrate && npm run db:seed && npm run start",
     url: `http://localhost:${port}/uz`,
     env,
     reuseExistingServer: false,
