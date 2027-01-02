@@ -44,7 +44,23 @@ Sayt serverning özida <http://127.0.0.1:3000> manzilida ochiladi, tashqariga po
 sudo tailscale serve --bg --https=8443 http://127.0.0.1:3000
 ```
 
-Yangilash. Baza yangi versiyaga özi moslanadi:
+### Domen
+
+Domen Cloudflare hisobida bölishi kerak. `cloudflared` örnatilgan serverda:
+
+```bash
+cloudflared tunnel login
+cloudflared tunnel create medaily
+cloudflared tunnel route dns medaily blog.example.com
+cloudflared tunnel route dns medaily www.blog.example.com
+printf 'COMPOSE_PROFILES=tunnel\nTUNNEL_TOKEN=%s\n' "$(cloudflared tunnel token medaily)" >> .env
+```
+
+`.env` dagi `SITE_URL` ga ham shu domen yoziladi, keyin `docker compose up -d --wait`. Passkey manzilga bog'liq, uni yangi manzilda qayta qöshing. Cloudflare panelida "Always Use HTTPS" yoqiladi, "Rocket Loader" esa öchiq turadi: u sahifa skriptlarini buzadi.
+
+### Yangilash
+
+Baza yangi versiyaga özi moslanadi:
 
 ```bash
 git pull && docker compose up -d --build --wait
