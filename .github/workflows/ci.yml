@@ -48,3 +48,21 @@ jobs:
       - run: npm run build
       # Chrome runner ichida tayyor turadi, alohida yuklanmaydi.
       - run: npm run test:e2e
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Sinov uchun .env
+        run: printf 'SITE_URL=https://blog.example.com\nAUTH_SECRET=%s\n' "$(openssl rand -hex 32)" > .env
+      # `--wait` migratsiya ötib, sayt javob berishini kutadi.
+      - run: docker compose up -d --build --wait --wait-timeout 120
+      - name: www manzil asosiysiga ötadi
+        run: |
+          curl -sI -H 'Host: www.blog.example.com' 'http://127.0.0.1:3000/uz/search?q=a' |
+            grep -i '^location: https://blog.example.com/uz/search?q=a'
+      - if: failure()
+        run: docker compose logs

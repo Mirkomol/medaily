@@ -12,6 +12,7 @@ Arxitektura va bosqichlar: `docs/PLAN.md`.
 - Migratsiya `npm run db:migrate` bilan ishga tushiriladi: u jadval qayta yaratilganda bog'langan qatorlarni saqlab qoladi va qidiruv jadvalini qayta tuzadi.
 - Qidiruv jadvali `posts/repository.ts` ichida, nashr bilan bitta tranzaksiyada yangilanadi. Baza ham, sörov ham `foldText`dan ötadi.
 - Özbekcha matnda `o'` örniga `ö` yoziladi. UI matni faqat `messages/*.json` ichida, uchala tilda.
+- Server Docker'da ishlaydi: `scripts/` dagi buyruqlar `npm run build:scripts` bilan bitta faylga yig'iladi, `.dockerignore` esa faqat röyxatdagi fayllarni ötkazadi. Ildizga yig'ish uchun kerakli yangi fayl qöshilsa, u yerga ham yoziladi.
 - Sxema özgarsa: `npm run db:generate`, migratsiya fayli ham commit qilinadi.
 
 <!-- BEGIN:nextjs-agent-rules -->

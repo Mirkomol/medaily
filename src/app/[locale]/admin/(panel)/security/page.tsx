@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { requireAdmin } from "@/modules/auth/session";
 import { Passkeys } from "@/modules/auth/ui/passkeys";
+import { ReadyGate } from "@/shared/ui/ready-gate";
 
 export const instant = false;
 
@@ -19,7 +20,9 @@ export default async function SecurityPage() {
         {t("title")}
       </h1>
       <p className="mt-4 font-serif text-xl text-muted">{t("text")}</p>
-      <Passkeys />
+      <ReadyGate>
+        <Passkeys />
+      </ReadyGate>
     </>
   );
 }

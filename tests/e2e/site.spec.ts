@@ -224,3 +224,11 @@ test("post JavaScript'siz ham öqiladi", async ({ browser }) => {
   ).toBeVisible();
   await context.close();
 });
+
+test("himoya sarlavhalari bor", async ({ request }) => {
+  const page = await request.get("/uz");
+  expect(page.headers()).toMatchObject({
+    "x-content-type-options": "nosniff",
+    "content-security-policy": expect.stringContaining("frame-ancestors"),
+  });
+});

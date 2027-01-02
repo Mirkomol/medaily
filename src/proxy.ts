@@ -2,6 +2,7 @@ import { type NextRequest, NextResponse } from "next/server";
 import { hasLocale } from "next-intl";
 import createMiddleware from "next-intl/middleware";
 import { findTag, resolveSlug } from "./modules/posts/published-repository";
+import { readEnv } from "./shared/config/env";
 import { getDatabase } from "./shared/db/client";
 import { routing } from "./shared/i18n/routing";
 
@@ -12,6 +13,14 @@ const handleLanguage = createMiddleware(routing);
  * notanish manzil (404) va köchgan post (308) undan oldin, shu yerda aniqlanadi.
  */
 export default function proxy(request: NextRequest) {
+  // Sayt bitta manzilda turadi: `www` bilan yozilgani asosiysiga ötadi.
+  const site = new URL(readEnv().SITE_URL);
+  if (request.headers.get("host") === `www.${site.host}`) {
+    site.pathname = request.nextUrl.pathname;
+    site.search = request.nextUrl.search;
+    return NextResponse.redirect(site, 308);
+  }
+
   const [, locale, section, slug, ...rest] =
     request.nextUrl.pathname.split("/");
   const isContent = section === "posts" || section === "tags";

@@ -3,6 +3,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { requireAdmin } from "@/modules/auth/session";
 import { PostEditor } from "@/modules/posts/editor/post-editor";
 import { getEditorPost, getTags } from "@/modules/posts/service";
+import { ReadyGate } from "@/shared/ui/ready-gate";
 
 export const instant = false;
 
@@ -22,5 +23,9 @@ export default async function EditPostPage({
   ]);
   if (!post) notFound();
 
-  return <PostEditor key={post.id} post={post} tags={tags} />;
+  return (
+    <ReadyGate>
+      <PostEditor key={post.id} post={post} tags={tags} />
+    </ReadyGate>
+  );
 }
